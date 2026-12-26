@@ -21,6 +21,7 @@
     { c: 'led-show', n: 'Show LED' },
     { c: 'carnaval', n: 'Carnaval dominicano' },
     { c: 'matrix', n: 'Matrix' },
+    { c: 'vaca-inflable', n: 'Vaca inflable' },
     { c: 'italiana', n: 'Italiana' },
     { c: 'cabezones', n: 'Cabezones' },
     { c: 'vegas', n: 'Viva las Vegas' },

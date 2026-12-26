@@ -54,6 +54,7 @@ const THEMES = [
   { id: 'anos-80', sec: 'tematicas', tags: '80 ochenta retro',     name: 'Años 80',         imgs: seq('anos-80', 2), more: true },
   { id: 'anos-90', sec: 'tematicas', tags: '90 noventa retro',     name: 'Años 90',         imgs: seq('anos-90', 1), more: true },
   { id: 'pilotos', sec: 'tematicas', tags: 'formula 1 carreras autos f1',     name: 'Pilotos Formula 1', imgs: [`${T}/pilotos/05.jpg`, `${T}/pilotos/04.jpg`, `${T}/pilotos/03.jpg`, `${T}/pilotos/01.jpg`, `${T}/pilotos/02.jpg`], more: true },
+  { id: 'vaca-inflable', sec: 'tematicas', tags: 'vaca inflable granja animal divertido comico botarga', name: 'Vaca inflable', desc: 'El inflable que rompe el hielo', imgs: seq('vaca-inflable', 1), more: true },
   { id: 'matrix', sec: 'tematicas', tags: 'matrix cine pelicula negro gabardinas lentes codigo verde futurista neo', name: 'Matrix', desc: 'Gabardinas negras y lluvia de código', imgs: seq('matrix', 1), more: true },
   { id: 'italiana', sec: 'tematicas', tags: 'italia italiana tarantela pizza napoles panderetas rojo blanco verde', name: 'Italiana', desc: 'Tarantela con panderetas', imgs: seq('italiana', 2), more: true },
   { id: 'feria-circo', sec: 'tematicas', tags: 'payasos mimos circo feria carpa', name: 'Feria/Circo',     desc: 'Payasos y carpa de feria', imgs: seq('feria-circo', 4), more: true },
