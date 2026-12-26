@@ -57,7 +57,7 @@ const THEMES = [
   { id: 'vaca-inflable', sec: 'tematicas', tags: 'vaca inflable granja animal divertido comico botarga', name: 'Vaca inflable', desc: 'El inflable que rompe el hielo', imgs: seq('vaca-inflable', 1), more: true },
   { id: 'matrix', sec: 'tematicas', tags: 'matrix cine pelicula negro gabardinas lentes codigo verde futurista neo', name: 'Matrix', desc: 'Gabardinas negras y lluvia de código', imgs: seq('matrix', 1), more: true },
   { id: 'italiana', sec: 'tematicas', tags: 'italia italiana tarantela pizza napoles panderetas rojo blanco verde', name: 'Italiana', desc: 'Tarantela con panderetas', imgs: seq('italiana', 2), more: true },
-  { id: 'feria-circo', sec: 'tematicas', tags: 'payasos mimos circo feria carpa', name: 'Feria/Circo',     desc: 'Payasos y carpa de feria', imgs: seq('feria-circo', 4), more: true },
+  { id: 'feria-circo', sec: 'tematicas', tags: 'payasos mimos circo feria carpa', name: 'Feria/Circo',     desc: 'Payasos y carpa de feria', imgs: seq('feria-circo', 5), more: true },
   { id: 'mimos', sec: 'tematicas', tags: 'mimo circo blanco',       name: 'Mimos',           imgs: seq('mimos', 1), more: true },
   { id: 'vaqueros', sec: 'tematicas', tags: 'cowboy oeste western texas',    name: 'Vaqueros',        imgs: seq('vaqueros', 3), more: true },
   { id: 'venezia', sec: 'tematicas', tags: 'venecia mascaras italia',     name: 'Venezia',         imgs: ['assets/img/ig/venetian.jpg', 'assets/img/ig/venetian-2.jpg', 'assets/img/ig/venetian-3.jpg'], more: true },
@@ -78,7 +78,7 @@ const THEMES = [
   { id: 'alas-led', sec: 'led', tags: 'alas angel luces',    name: 'Alas LED',        imgs: seq('alas-led', 4) },
   { id: 'robot-espejo', sec: 'led', tags: 'robot espejo futurista', name: 'Robot de espejos', imgs: [`${T}/robot-espejo/02.jpg`, `${T}/robot-espejo/01.jpg`, `${T}/robot-espejo/03.jpg`], more: true },
   /* ── Ritmo Dominicano ── */
-  { id: 'carnaval', sec: 'dominicano', tags: 'diablos cojuelos lechones vegano',    name: 'Carnaval Dominicano', desc: 'Con diablos cojuelos y lechones', imgs: ['assets/img/ig/carnaval.jpg', `${T}/carnaval/05.jpg`, `${T}/carnaval/04.jpg`, `${T}/carnaval/02.jpg`, `${T}/carnaval/03.jpg`, 'assets/img/ig/carnaval-2.jpg', `${T}/carnaval/01.jpg`], more: true },
+  { id: 'carnaval', sec: 'dominicano', tags: 'diablos cojuelos lechones vegano',    name: 'Carnaval Dominicano', desc: 'Con diablos cojuelos y lechones', imgs: ['assets/img/ig/carnaval.jpg', `${T}/carnaval/04.jpg`, `${T}/carnaval/02.jpg`, `${T}/carnaval/03.jpg`, 'assets/img/ig/carnaval-2.jpg', `${T}/carnaval/01.jpg`], more: true },
   { id: 'zanqueros-rd', sec: 'dominicano', tags: 'zancos zanqueros bandera patria dominicana altura', name: 'Zancos dominicanos', desc: 'Con la bandera en alto', imgs: seq('zanqueros-rd', 1), more: true },
   { id: 'dominicana', sec: 'dominicano', tags: 'bandera republica dominicana merengue',  name: 'Dominicana',      imgs: [`${T}/dominicana/08.jpg`, `${T}/dominicana/01.jpg`, `${T}/dominicana/07.jpg`, `${T}/dominicana/06.jpg`, `${T}/dominicana/02.jpg`, `${T}/dominicana/05.jpg`, `${T}/dominicana/03.jpg`, `${T}/dominicana/04.jpg`] },
   { id: 'marchantas', sec: 'dominicano', tags: 'mercado tipico campo',  name: 'Marchantas',      imgs: seq('marchantas', 5), more: true },
