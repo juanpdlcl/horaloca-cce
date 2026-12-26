@@ -30,12 +30,12 @@ const THEMES = [
   { id: 'chicas-espejos', sec: 'disco', tags: 'espejos bola cabeza plateado capa chicas', name: 'Chicas de espejos', desc: 'Cabezas de bola y capas plateadas', imgs: ['assets/img/destacado/plata-1.jpg', 'assets/img/destacado/plata-4.jpg'], more: true },
   { id: 'hombre-led', sec: 'disco', tags: 'hombre led traje luces espejo plateado', name: 'Hombre LED', desc: 'Traje iluminado y traje de espejos', imgs: ['assets/img/destacado/plata-2.jpg', 'assets/img/destacado/plata-3.jpg'], more: true },
   /* ── Temáticas ── */
-  { id: 'gold', sec: 'tematicas', tags: 'dorado oro gold show girls plumas',        name: 'Dorado',          imgs: ['assets/img/destacado/dorado-4.jpg', `${T}/dorado/06.jpg`, `${T}/dorado/09.jpg`, `${T}/dorado/10.jpg`, `${T}/dorado/08.jpg`, `${T}/dorado/04.jpg`, `${T}/dorado/05.jpg`, `${T}/dorado/07.jpg`, ...seq('dorado', 3)] },
+  { id: 'gold', sec: 'tematicas', tags: 'dorado oro gold show girls plumas',        name: 'Dorado',          imgs: ['assets/img/destacado/dorado-4.jpg', `${T}/dorado/06.jpg`, `${T}/dorado/09.jpg`, `${T}/dorado/10.jpg`, `${T}/dorado/08.jpg`, `${T}/dorado/04.jpg`, `${T}/dorado/05.jpg`, `${T}/dorado/11.jpg`, `${T}/dorado/07.jpg`, ...seq('dorado', 3)] },
   { id: 'shine-gold', sec: 'tematicas', tags: 'dorado oro brillo',  name: 'Shine Gold',      imgs: seq('shine-gold', 2), more: true },
   { id: 'brasil', sec: 'tematicas', tags: 'brazil plateada plumas carnaval',      name: 'Brazil plateada', imgs: [`${T}/brasil-plata/grupo.jpg`, ...seq('brasil-plata', 3), 'assets/img/destacado/brasil-1.jpg'] },
   { id: 'brazil', sec: 'tematicas', tags: 'brasil samba plumas carnaval rio',      name: 'Brazil',          imgs: [...seq('brazil', 6), { v: 'assets/video/brazil.mp4' }] },
   { id: 'samba', sec: 'tematicas', tags: 'brasil rio plumas',       name: 'Samba',           imgs: seq('samba', 1), more: true },
-  { id: 'tropical', sec: 'tematicas', tags: 'verano flores colores',    name: 'Tropical',        imgs: ['assets/img/ig/tropical-sunset.jpg', ...seq('tropical', 2)] },
+  { id: 'tropical', sec: 'tematicas', tags: 'verano flores colores',    name: 'Tropical',        imgs: ['assets/img/ig/tropical-sunset.jpg', ...seq('tropical', 4)] },
   { id: 'tropical-cuba', sec: 'tematicas', tags: 'cuba habana caribe', name: 'Tropical Cuba', imgs: seq('tropical-cuba', 3), more: true },
   { id: 'salsa', sec: 'tematicas', tags: 'salsa baile bailarines latino cuba caribe', name: 'Salsa', imgs: seq('salsa', 2), more: true },
   { id: 'africa', sec: 'tematicas', tags: 'jungla safari selva animal print',      name: 'África',          imgs: seq('africa', 4), more: true },
@@ -54,7 +54,9 @@ const THEMES = [
   { id: 'anos-80', sec: 'tematicas', tags: '80 ochenta retro',     name: 'Años 80',         imgs: seq('anos-80', 2), more: true },
   { id: 'anos-90', sec: 'tematicas', tags: '90 noventa retro',     name: 'Años 90',         imgs: seq('anos-90', 1), more: true },
   { id: 'pilotos', sec: 'tematicas', tags: 'formula 1 carreras autos f1',     name: 'Pilotos Formula 1', imgs: [`${T}/pilotos/05.jpg`, `${T}/pilotos/04.jpg`, `${T}/pilotos/03.jpg`, `${T}/pilotos/01.jpg`, `${T}/pilotos/02.jpg`], more: true },
-  { id: 'feria-circo', sec: 'tematicas', tags: 'payasos mimos circo feria carpa', name: 'Feria/Circo',     desc: 'Payasos y carpa de feria', imgs: seq('feria-circo', 3), more: true },
+  { id: 'matrix', sec: 'tematicas', tags: 'matrix cine pelicula negro gabardinas lentes codigo verde futurista neo', name: 'Matrix', desc: 'Gabardinas negras y lluvia de código', imgs: seq('matrix', 1), more: true },
+  { id: 'italiana', sec: 'tematicas', tags: 'italia italiana tarantela pizza napoles panderetas rojo blanco verde', name: 'Italiana', desc: 'Tarantela con panderetas', imgs: seq('italiana', 2), more: true },
+  { id: 'feria-circo', sec: 'tematicas', tags: 'payasos mimos circo feria carpa', name: 'Feria/Circo',     desc: 'Payasos y carpa de feria', imgs: seq('feria-circo', 4), more: true },
   { id: 'mimos', sec: 'tematicas', tags: 'mimo circo blanco',       name: 'Mimos',           imgs: seq('mimos', 1), more: true },
   { id: 'vaqueros', sec: 'tematicas', tags: 'cowboy oeste western texas',    name: 'Vaqueros',        imgs: seq('vaqueros', 3), more: true },
   { id: 'venezia', sec: 'tematicas', tags: 'venecia mascaras italia',     name: 'Venezia',         imgs: ['assets/img/ig/venetian.jpg', 'assets/img/ig/venetian-2.jpg', 'assets/img/ig/venetian-3.jpg'], more: true },
@@ -66,7 +68,7 @@ const THEMES = [
   { id: 'otra', sec: 'tematicas', tags: 'personalizada medida idea',        name: 'Otra / por definir', imgs: ['assets/img/ig/troupe.jpg'] },
   /* ── Personajes de Bienvenida ── */
   { id: 'vegas-host', sec: 'bienvenida', tags: 'vegas casino host anfitriona plumas negro recibimiento entrada', name: 'Host de Viva las Vegas', desc: 'Anfitriona de entrada', imgs: [`${T}/vegas/05.jpg`, `${T}/vegas/06.jpg`, `${T}/vegas/07.jpg`, `${T}/vegas/08.jpg`], more: true },
-  { id: 'vogue', sec: 'bienvenida', tags: 'vogue recibimiento bienvenida rosas flores blanco rojo jaula host entrada anfitriones lentejuelas', name: 'Vogue', desc: 'Recibimiento en blanco y rojo', imgs: [`${T}/vogue/10.jpg`, `${T}/vogue/11.jpg`, `${T}/vogue/01.jpg`, `${T}/vogue/04.jpg`, `${T}/vogue/02.jpg`, `${T}/vogue/03.jpg`, `${T}/vogue/05.jpg`, `${T}/vogue/06.jpg`, `${T}/vogue/07.jpg`, `${T}/vogue/08.jpg`, `${T}/vogue/09.jpg`], more: true },
+  { id: 'vogue', sec: 'bienvenida', tags: 'vogue recibimiento bienvenida rosas flores blanco rojo jaula host entrada anfitriones lentejuelas', name: 'Vogue', desc: 'Recibimiento en blanco y rojo', imgs: [`${T}/vogue/12.jpg`, `${T}/vogue/10.jpg`, `${T}/vogue/11.jpg`, `${T}/vogue/01.jpg`, `${T}/vogue/04.jpg`, `${T}/vogue/02.jpg`, `${T}/vogue/03.jpg`, `${T}/vogue/05.jpg`, `${T}/vogue/06.jpg`, `${T}/vogue/07.jpg`, `${T}/vogue/08.jpg`, `${T}/vogue/09.jpg`], more: true },
   { id: 'corazon', sec: 'bienvenida', tags: 'amor san valentin recibimiento',     name: 'Personaje de corazón', imgs: seq('corazon', 1), more: true },
   { id: 'bienvenida', sec: 'bienvenida', tags: 'recibimiento host entrada hostess',  name: 'Personajes para bienvenida', imgs: seq('bienvenida', 3), more: true },
   /* ── Show LED ── */
@@ -75,24 +77,25 @@ const THEMES = [
   { id: 'alas-led', sec: 'led', tags: 'alas angel luces',    name: 'Alas LED',        imgs: seq('alas-led', 4) },
   { id: 'robot-espejo', sec: 'led', tags: 'robot espejo futurista', name: 'Robot de espejos', imgs: [`${T}/robot-espejo/02.jpg`, `${T}/robot-espejo/01.jpg`, `${T}/robot-espejo/03.jpg`], more: true },
   /* ── Ritmo Dominicano ── */
-  { id: 'carnaval', sec: 'dominicano', tags: 'diablos cojuelos lechones vegano',    name: 'Carnaval Dominicano', desc: 'Con diablos cojuelos y lechones', imgs: ['assets/img/ig/carnaval.jpg', `${T}/carnaval/04.jpg`, `${T}/carnaval/02.jpg`, `${T}/carnaval/03.jpg`, 'assets/img/ig/carnaval-2.jpg', `${T}/carnaval/01.jpg`], more: true },
+  { id: 'carnaval', sec: 'dominicano', tags: 'diablos cojuelos lechones vegano',    name: 'Carnaval Dominicano', desc: 'Con diablos cojuelos y lechones', imgs: ['assets/img/ig/carnaval.jpg', `${T}/carnaval/05.jpg`, `${T}/carnaval/04.jpg`, `${T}/carnaval/02.jpg`, `${T}/carnaval/03.jpg`, 'assets/img/ig/carnaval-2.jpg', `${T}/carnaval/01.jpg`], more: true },
   { id: 'zanqueros-rd', sec: 'dominicano', tags: 'zancos zanqueros bandera patria dominicana altura', name: 'Zancos dominicanos', desc: 'Con la bandera en alto', imgs: seq('zanqueros-rd', 1), more: true },
-  { id: 'dominicana', sec: 'dominicano', tags: 'bandera republica dominicana merengue',  name: 'Dominicana',      imgs: [`${T}/dominicana/01.jpg`, `${T}/dominicana/06.jpg`, `${T}/dominicana/02.jpg`, `${T}/dominicana/05.jpg`, `${T}/dominicana/03.jpg`, `${T}/dominicana/04.jpg`] },
-  { id: 'marchantas', sec: 'dominicano', tags: 'mercado tipico campo',  name: 'Marchantas',      imgs: seq('marchantas', 3), more: true },
+  { id: 'dominicana', sec: 'dominicano', tags: 'bandera republica dominicana merengue',  name: 'Dominicana',      imgs: [`${T}/dominicana/08.jpg`, `${T}/dominicana/01.jpg`, `${T}/dominicana/07.jpg`, `${T}/dominicana/06.jpg`, `${T}/dominicana/02.jpg`, `${T}/dominicana/05.jpg`, `${T}/dominicana/03.jpg`, `${T}/dominicana/04.jpg`] },
+  { id: 'marchantas', sec: 'dominicano', tags: 'mercado tipico campo',  name: 'Marchantas',      imgs: seq('marchantas', 5), more: true },
   { id: 'pelota', sec: 'dominicano', tags: 'beisbol baseball deporte licey leones mascotas', name: 'Pelota dominicana', imgs: [`${T}/pelota/03.jpg`, ...seq('pelota', 2)], more: true },
   /* ── Navidad ──
      Ojo al clasificar: las ELFAS llevan peluca roja, mangas verdes y corse;
      las SRAS. CLAUS van de rojo con gorro de Santa. No es lo mismo. */
   { id: 'navidad', sec: 'navidad', tags: 'santa grinch galleta regalos diciembre navideno papa noel show completo elenco', name: 'Show completo de Navidad', desc: 'Santa, el Grinch, la galleta y los Regalos', imgs: [`${T}/navidad/12.jpg`, `${T}/navidad/09.jpg`, `${T}/navidad/10.jpg`, `${T}/navidad/11.jpg`], more: true },
-  { id: 'santa-navidad', sec: 'navidad', tags: 'santa claus papa noel sra senora chicas navidad', name: 'Santa y la Sra. Claus', desc: 'El clásico que nunca falla', imgs: [`${T}/navidad/13.jpg`, `${T}/navidad/02.jpg`, `${T}/navidad/08.jpg`, `${T}/navidad/07.jpg`], more: true },
+  { id: 'santa-navidad', sec: 'navidad', tags: 'santa claus papa noel sra senora chicas navidad', name: 'Santa y la Sra. Claus', desc: 'El clásico que nunca falla', imgs: [`${T}/navidad/22.jpg`, `${T}/navidad/13.jpg`, `${T}/navidad/02.jpg`, `${T}/navidad/08.jpg`, `${T}/navidad/07.jpg`], more: true },
   { id: 'grinch-navidad', sec: 'navidad', tags: 'grinch galleta jengibre verde navidad', name: 'El Grinch y la galleta', desc: 'Los que se roban el show', imgs: [`${T}/navidad/11.jpg`, `${T}/navidad/01.jpg`], more: true },
   { id: 'chicas-navidad', sec: 'navidad', tags: 'regalos regalo cajas lazos peluca roja verde navidad chicas', name: 'Regalos', desc: 'Vestidas de regalo de Navidad', imgs: [`${T}/navidad/17.jpg`, `${T}/navidad/16.jpg`, `${T}/navidad/20.jpg`, `${T}/navidad/21.jpg`], more: true },
+  { id: 'duendes-navidad', sec: 'navidad', tags: 'duendes elfos ayudantes santa taller rojo verde navidad', name: 'Duendes de Navidad', desc: 'Los ayudantes de Santa', imgs: [`${T}/navidad/14.jpg`], more: true },
   { id: 'baston-navidad', sec: 'navidad', tags: 'baston caramelo candy cane rojo blanco rayas navidad', name: 'Bastón de caramelo', desc: 'Rojo y blanco a rayas', imgs: [`${T}/navidad/18.jpg`], more: true },
   { id: 'dorado-navidad', sec: 'navidad', tags: 'dorado oro rojo elegante navidad gala', name: 'Navidad dorada', desc: 'Rojo y oro, para noches de gala', imgs: [`${T}/navidad/15.jpg`], more: true },
   { id: 'chef-navidad', sec: 'navidad', tags: 'chef cocineros churros churreros reposteria mesa dulce navidad', name: 'Chef Navidad', desc: 'Cocineros para la mesa dulce', imgs: [`${T}/navidad/19.jpg`], more: true },
   { id: 'soldados-navidad', sec: 'navidad', tags: 'soldados juguete cascanueces navidad desfile recibimiento', name: 'Soldados de juguete', desc: 'Cascanueces para recibir', imgs: [`${T}/navidad/03.jpg`, `${T}/navidad/04.jpg`], more: true },
   { id: 'zancos-navidad', sec: 'navidad', tags: 'zancos altos baston caramelo navidad desfile', name: 'Zancos navideños', desc: 'Bastones de caramelo en zancos', imgs: [`${T}/navidad/05.jpg`], more: true },
-  { id: 'blanca-navidad', sec: 'navidad', tags: 'navidad blanca invierno nieve alas led plata', name: 'Blanca Navidad', desc: 'Invierno en blanco y plata', imgs: [...seq('blanca-navidad', 1), `${T}/navidad/06.jpg`], more: true },
+  { id: 'blanca-navidad', sec: 'navidad', tags: 'navidad blanca invierno nieve alas led plata', name: 'Blanca Navidad', desc: 'Invierno en blanco y plata', imgs: [...seq('blanca-navidad', 2), `${T}/navidad/06.jpg`], more: true },
 ];
 
 /* las mismas secciones (y el mismo orden) que el catálogo impreso */

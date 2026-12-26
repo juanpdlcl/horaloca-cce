@@ -20,6 +20,8 @@
     { c: 'brasil-plata', n: 'Brazil plateado' },
     { c: 'led-show', n: 'Show LED' },
     { c: 'carnaval', n: 'Carnaval dominicano' },
+    { c: 'matrix', n: 'Matrix' },
+    { c: 'italiana', n: 'Italiana' },
     { c: 'cabezones', n: 'Cabezones' },
     { c: 'vegas', n: 'Viva las Vegas' },
     { c: 'gatsby', n: 'Gatsby' },
