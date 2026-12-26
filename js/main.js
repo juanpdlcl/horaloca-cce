@@ -371,11 +371,11 @@ if (servGrid) {
     return (theme && theme.imgs[0]) || service.img;
   };
 
-  function showToast(msg) {
+  function showToast(msg, ms = 2100) {
     $('toastMsg').textContent = msg;
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
   }
 
   function syncUI() {
@@ -637,7 +637,11 @@ if (servGrid) {
 
     // ticket para el panel administrativo
     const ticket = {
-      id: Date.now().toString(36).toUpperCase().slice(-6),
+      // aleatorio (no sale del reloj) para que no se pueda adivinar el de otra
+      // persona. 10 caracteres de base32 Crockford: cabe en el CHECK de la
+      // columna (^[A-Za-z0-9_-]{3,24}$). 256 % 32 === 0, así que no hay sesgo.
+      id: Array.from(crypto.getRandomValues(new Uint8Array(10)),
+        (b) => '0123456789ABCDEFGHJKMNPQRSTVWXYZ'[b % 32]).join(''),
       ts: new Date().toISOString(),
       name, phone,
       type: eventType || 'Por definir',
@@ -665,7 +669,14 @@ if (servGrid) {
           Prefer: 'return=minimal',
         },
         body: JSON.stringify(ticket),
-      }).catch(() => {});
+      }).then((r) => {
+        if (!r.ok) throw new Error('insert tickets ' + r.status);
+      }).catch((err) => {
+        // no se descarta en silencio: el WhatsApp ya lleva todos los datos,
+        // pero el cliente debe saber que no quedó registrada en el sistema
+        console.error('No se pudo guardar la cotización en Supabase:', err);
+        showToast('No pudimos registrar tu cotización en línea. Tu mensaje de WhatsApp lleva todos los datos.', 7000);
+      });
     }
 
     const lines = items.map((it, i) => [
@@ -698,9 +709,12 @@ if (servGrid) {
     closeCart();
     showToast(`Ticket #${ticket.id} creado`);
 
-    // en in-app browsers (Instagram/Facebook) window.open devuelve null
-    const win = window.open(url, '_blank', 'noopener');
-    if (!win) location.href = url;
+    // en in-app browsers (Instagram/Facebook) window.open devuelve null.
+    // Sin 'noopener' en las opciones: con él window.open SIEMPRE devuelve
+    // null y la pestaña actual navegaba también a WhatsApp. Se corta el
+    // vínculo con opener a mano.
+    const win = window.open(url, '_blank');
+    if (win) { try { win.opener = null; } catch (_) {} } else location.href = url;
   });
 
   /* chips de tipo de evento (selección única) */

@@ -1,2 +1,9 @@
 docs
 *.md
+tools
+.github
+.claude
+.nv-origen
+assets/fuentes
+.gitignore
+.vercelignore
