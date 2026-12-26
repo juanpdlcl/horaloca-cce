@@ -294,3 +294,6 @@ ol,ul{list-style:none}
   .titular{opacity:1;transform:none}
   .lockup{animation:none}
 }
+
+/* el catalogo no se arrastra ni se copia de un toque */
+img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none}

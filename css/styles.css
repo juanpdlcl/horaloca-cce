@@ -1547,3 +1547,6 @@ html.navidad .strip{background-color:rgba(7,16,12,.84)}
   html.navidad .feat-cta::after,
   html.navidad .btn-nv::after{display:none}
 }
+
+/* el catalogo no se arrastra ni se copia de un toque */
+img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none}
