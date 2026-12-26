@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC Entertainment — Propuesta de rediseño</title>
+<meta name="description" content="Producción de espectáculos temáticos, coreografías y horas locas. Fiestas privadas y corporativas en República Dominicana.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/img/logo-mark-glow.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Outfit:wght@200;300;400;500;600&family=Inter:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=2">
+</head>
+<body>
+
+<!-- ═══════ ICONOS (los mismos de la página, retícula 24, trazo 1.5) ═══════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3h3l1.5 4.5-2 1.5a13 13 0 0 0 6 6l1.5-2L20 14.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.2 2 2 0 0 1 5.5 3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 18.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></symbol>
+</defs></svg>
+
+<!-- ═══════ NAV ═══════ -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="marca" href="#inicio" aria-label="CC Entertainment — inicio">
+      <img src="../assets/img/logo-mark.png" alt="" width="32" height="37">
+      <span><b>CC</b> ENTERTAINMENT</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#destacados">Destacados</a>
+      <a href="#tematicas">Temáticas</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="../cotiza/" class="btn btn-solid btn-sm">Cotiza con nosotros</a>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="nav-progreso" id="navProgreso"></div>
+</header>
+
+<!-- ═══════ PORTADA ═══════ -->
+<section class="portada" id="inicio">
+  <div class="portada-pista">
+    <div class="portada-fija">
+      <div class="marco" id="marco">
+        <video class="marco-video" id="video" autoplay muted loop playsinline preload="metadata" poster="../assets/img/hero-poster.jpg">
+          <source src="../assets/hero.mp4" type="video/mp4">
+        </video>
+        <div class="marco-sombra"></div>
+      </div>
+
+      <div class="titular" id="titular">
+        <h1 class="solo-lectores">CC Entertainment — Producción de espectáculos temáticos, coreografías y horas locas</h1>
+        <div class="lockup" aria-hidden="true">
+          <div class="lk-alto">
+            <img src="../assets/img/hero-feathers.webp" width="401" height="460" alt="" class="lk-plumas">
+            <span class="lk-cc">CC</span>
+          </div>
+          <div class="lk-nombre">Entertainment</div>
+          <p class="lk-tag">Producción de espectáculos temáticos<br>Coreografías · Horas locas</p>
+        </div>
+        <div class="acciones">
+          <a href="../cotiza/" class="btn btn-solid">Realizar mi cotización</a>
+          <a href="#tematicas" class="btn btn-fantasma">Ver temáticas</a>
+        </div>
+      </div>
+
+      <div class="pie-portada">
+        <span class="pie-dato">República Dominicana</span>
+        <span class="pie-scroll"><i></i>Desliza</span>
+        <a class="pie-dato" href="https://www.instagram.com/horaloca_cce" target="_blank" rel="noopener">@horaloca_cce</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FRANJA DE SERVICIOS ═══════ -->
+<section class="franja">
+  <div class="caja franja-fila">
+    <div class="fr" data-sube><svg class="ico"><use href="#i-spark"/></svg><b>Horas Locas</b></div>
+    <div class="fr" data-sube><svg class="ico"><use href="#i-music"/></svg><b>Coreografías</b></div>
+    <div class="fr" data-sube><svg class="ico"><use href="#i-drum"/></svg><b>Percusión &amp; zancos</b></div>
+    <div class="fr" data-sube><svg class="ico"><use href="#i-building"/></svg><b>Eventos corporativos</b></div>
+  </div>
+</section>
+
+<!-- ═══════ DESTACADOS ═══════ -->
+<section class="bloque" id="destacados">
+  <div class="caja">
+    <p class="kicker"><i>★</i>Destacados</p>
+    <h2 class="titulo">Los paquetes del momento</h2>
+    <p class="lead">Toca cualquier foto y arma tu orden en un minuto.</p>
+  </div>
+  <div class="fila-fotos" id="filaDestacados"><!-- JS --></div>
+</section>
+
+<!-- ═══════ TEMÁTICAS · tira que avanza con el scroll ═══════ -->
+<section class="tira-bloque" id="tematicas">
+  <div class="tira-pista" id="tiraPista">
+    <div class="tira-fija">
+      <div class="caja tira-cabeza">
+        <p class="kicker"><i>01</i>Temáticas</p>
+        <h2 class="titulo">Un universo para cada evento</h2>
+        <p class="lead">Cada show se ambienta de pies a cabeza: vestuario, utilería, música y
+          personajes. Todo lo que ves es producción propia.</p>
+      </div>
+      <div class="tira" id="tira"><!-- JS --></div>
+      <div class="tira-barra"><span id="tiraBarra"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CATÁLOGO COMPLETO ═══════ -->
+<section class="bloque catalogo" id="catalogo">
+  <div class="caja cat-cabeza">
+    <div>
+      <p class="kicker"><i>02</i>Catálogo</p>
+      <h2 class="titulo">Todas las temáticas</h2>
+      <p class="lead">Cuarenta y ocho ambientaciones listas. ¿Tienes otra idea?
+        Producimos cualquier temática a la medida de tu evento.</p>
+    </div>
+    <label class="cat-buscar">
+      <svg class="ico"><use href="#i-buscar"/></svg>
+      <input type="search" id="catBuscar" placeholder="Buscar: dorado, navidad, brasil, espejos…" autocomplete="off" enterkeyhint="search">
+    </label>
+  </div>
+  <div class="caja">
+    <div class="mosaico" id="mosaico"><!-- JS --></div>
+    <p class="cat-vacio" id="catVacio" hidden>No encontramos esa temática. Escríbenos y la producimos.</p>
+    <div class="cat-pie">
+      <a href="https://www.instagram.com/horaloca_cce" target="_blank" rel="noopener" class="btn btn-fantasma">
+        <svg class="ico"><use href="#i-ig"/></svg> Ver más en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EXPERIENCIA (con la bola de espejos detrás) ═══════ -->
+<section class="experiencia" id="experiencia">
+  <canvas id="lienzo3d" aria-hidden="true"></canvas>
+  <div class="caja exp-in">
+    <div class="exp-texto">
+      <p class="kicker"><i>03</i>Experiencia</p>
+      <h2 class="titulo">Convertimos tu evento en un espectáculo</h2>
+      <p class="lead">Somos CC Entertainment: producimos horas locas y shows temáticos con
+        vestuario de producción propia, coreografías profesionales y una energía que levanta
+        a todos los invitados de la silla.</p>
+      <ol class="exp-lista">
+        <li data-sube><span>01</span><div><b>Horas Locas</b><p>El punto más alto de tu fiesta: personajes, cotillón y 45–60 minutos de pura energía.</p></div></li>
+        <li data-sube><span>02</span><div><b>Coreografías</b><p>Bailarines profesionales y montajes a la medida para entradas, aperturas y sorpresas.</p></div></li>
+        <li data-sube><span>03</span><div><b>Percusión en vivo y zancos</b><p>Tambores en vivo y zanqueros que encienden la pista junto al DJ.</p></div></li>
+        <li data-sube><span>04</span><div><b>Fiestas privadas y corporativas</b><p>Bodas, cumpleaños, aniversarios y eventos de empresa, siempre a la medida.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="caja cifras-fila">
+    <div class="cf" data-sube><span class="cf-cifra"><span class="cf-n" data-contar="40">0</span><i>+</i></span><p>Temáticas producidas</p></div>
+    <div class="cf" data-sube><span class="cf-cifra"><span class="cf-n" data-contar="680">0</span><i>+</i></span><p>Shows realizados</p></div>
+    <div class="cf" data-sube><span class="cf-cifra"><span class="cf-n" data-contar="100">0</span><i>%</i></span><p>A la medida de tu evento</p></div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="banda">
+  <div class="caja banda-in">
+    <div>
+      <h2 class="titulo">Arma tu show a la medida</h2>
+      <p class="lead">Sin planes fijos: elige los elementos que quieres y recibe tu cotización personalizada.</p>
+    </div>
+    <a href="../cotiza/" class="btn btn-solid btn-lg">Cotiza con nosotros <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+  </div>
+</section>
+
+<!-- ═══════ CONTACTO ═══════ -->
+<footer class="pie" id="contacto">
+  <div class="caja pie-cta">
+    <h2 class="titulo">¿Hablamos de tu evento?</h2>
+    <p class="lead">Cuéntanos la fecha y la idea que tienes en mente. Nosotros nos encargamos del espectáculo.</p>
+    <div class="acciones">
+      <a class="btn btn-wa" target="_blank" rel="noopener"
+         href="https://wa.me/18293435460?text=Hola%20CC%20Entertainment%2C%20quiero%20cotizar%20una%20hora%20loca%20para%20mi%20evento."><svg class="ico"><use href="#i-wa"/></svg> Escríbenos por WhatsApp</a>
+      <a class="btn btn-fantasma" href="tel:+18293435460"><svg class="ico"><use href="#i-phone"/></svg> (829) 343-5460</a>
+    </div>
+  </div>
+  <div class="caja pie-grid">
+    <div>
+      <img src="../assets/img/logo-glow-sm.webp" alt="CC Entertainment" width="230" height="177" class="pie-logo" loading="lazy" decoding="async">
+      <p>Producción de espectáculos temáticos<br>Coreografías · Horas Locas</p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <a href="tel:+18293435460"><svg class="ico"><use href="#i-phone"/></svg>(829) 343-5460</a>
+      <a href="mailto:carolina.caba95@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>carolina.caba95@gmail.com</a>
+      <a href="https://www.instagram.com/horaloca_cce" target="_blank" rel="noopener"><svg class="ico"><use href="#i-ig"/></svg>@horaloca_cce</a>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <a href="#destacados">Destacados</a>
+      <a href="#tematicas">Temáticas</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="../cotiza/">Cotiza con nosotros</a>
+    </div>
+  </div>
+  <p class="pie-fino">© 2026 CC Entertainment · República Dominicana · Video: @waophotography</p>
+</footer>
+
+<!-- visor: la foto completa, nunca recortada -->
+<div class="visor" id="visor" hidden>
+  <button class="visor-x" id="visorX" aria-label="Cerrar">✕</button>
+  <button class="visor-nav visor-ant" id="visorAnt" aria-label="Anterior">‹</button>
+  <figure class="visor-marco"><img id="visorImg" alt=""><figcaption id="visorPie"></figcaption></figure>
+  <button class="visor-nav visor-sig" id="visorSig" aria-label="Siguiente">›</button>
+</div>
+
+<!-- selector de tipografía: SOLO en esta propuesta, para que elijas -->
+<div class="tipos" id="tipos">
+  <span>Tipografía</span>
+  <button data-tipo="1" class="on">Cormorant</button>
+  <button data-tipo="2">Syne</button>
+  <button data-tipo="3">Actual</button>
+</div>
+
+<script src="escena.js?v=2"></script>
+<script type="module" src="bola.js?v=2"></script>
+</body>
+</html>
