@@ -151,19 +151,18 @@ ol,ul{list-style:none}
    exactamente lo mismo y cada foto va centrada dentro de la suya, con su
    forma intacta. Asi la fila se ve pareja aunque unas fotos sean mas
    largas que otras, y ninguna se recorta. */
-.fila-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;
-            width:min(1320px,90%);margin-inline:auto}
+.fila-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;place-items:center;
+            width:min(1160px,92%);margin-inline:auto}
 .foto{position:relative;display:flex;align-items:center;justify-content:center;
       background:#0d0d12;border:1px solid var(--linea);border-radius:14px;
       overflow:hidden;transition:transform .45s var(--suave),border-color .45s}
-.foto{aspect-ratio:4/3}
+.foto{aspect-ratio:1;width:100%}
 /* Recorte minimo para que las tres midan igual, y cada foto anclada donde
    no pierde a nadie: la de Gold ya es 4:3 y no se toca; la de Disco Ball
    recorta a los lados, que estan vacios; la de Brazil blanco y plateado va
    pegada ARRIBA, asi los 71 px que sobran salen del piso y no de las
    cabezas de los zanqueros. */
 .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.foto[data-anclaje="arriba"] img{object-position:50% 0}
 .foto:hover{border-color:var(--linea-f);transform:translateY(-4px)}
 .foto-pie{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 14px;text-align:center;
           background:linear-gradient(to top, rgba(8,8,11,.94) 0%, rgba(8,8,11,.86) 45%, rgba(8,8,11,0) 100%)}

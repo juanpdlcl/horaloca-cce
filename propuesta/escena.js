@@ -70,16 +70,15 @@
 
   /* ── los tres paquetes destacados (fotos tal cual, sin recorte) ── */
   const DESTACADOS = [
-    { img: '../assets/img/destacado/dorado-4.jpg', w: 900, h: 675,      n: 'Gold',   s: 'El paquete dorado completo' },
-    { img: `${T}/espejos/main.jpg`, w: 1200, h: 675,                     n: 'Disco Ball', s: 'El paquete plateado completo' },
-    { img: `${T}/brasil-plata/grupo.jpg`, w: 1402, h: 1122, anclaje: 'arriba', n: 'Brazil Blanco con Plateado', s: 'Carnaval blanco y plateado completo' },
-  ];
+  { img: '../assets/img/destacado/sq-gold.jpg', n: 'Gold', s: 'El paquete dorado completo' },
+  { img: '../assets/img/destacado/sq-disco.jpg', n: 'Disco Ball', s: 'El paquete plateado completo' },
+  { img: '../assets/img/destacado/sq-brasil.jpg', n: 'Brazil Blanco con Plateado', s: 'Carnaval blanco y plateado completo' },
+];
 
   $('#filaDestacados').innerHTML = DESTACADOS.map((d) =>
-    `<a class="foto" href="../cotiza/" aria-label="Ordenar el paquete ${d.n}"` +
-    `${d.anclaje ? ` data-anclaje="${d.anclaje}"` : ''}>` +
-    `<img src="${d.img}" alt="Paquete ${d.n}" width="${d.w}" height="${d.h}" loading="lazy" decoding="async">` +
-    `<span class="foto-pie"><b>${d.n}</b><span>${d.s}</span></span></a>`).join('');
+  `<a class="foto" href="../cotiza/" aria-label="Ordenar el paquete ${d.n}">` +
+  `<img src="${d.img}" alt="Paquete ${d.n}" width="1000" height="1000" loading="lazy" decoding="async">` +
+  `<span class="foto-pie"><b>${d.n}</b><span>${d.s}</span></span></a>`).join('');
 
   /* ─────────── mosaico del catálogo ─────────── */
   const mosaico = $('#mosaico'), vacio = $('#catVacio');
