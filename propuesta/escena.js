@@ -94,7 +94,7 @@
     `<span class="foto-pie"><b>${d.n}</b><span>${d.s}</span></span></a>`).join('');
 
   /* ─────────── tira ─────────── */
-  const tira = $('#tira'), tiraPista = $('#tiraPista'), tiraBarra = $('#tiraBarra');
+  const tira = $('#tira'), tiraBarra = $('#tiraBarra');
   tira.innerHTML = TIRA.map((t) =>
     `<a class="tt" href="../cotiza/" aria-label="Ver ${t.n} en el cotizador">` +
     `<img src="${T}/${t.c}/t-01.jpg" srcset="${T}/${t.c}/t-01.jpg 1x, ${T}/${t.c}/01.jpg 2x"` +
@@ -193,44 +193,55 @@
     $$('[data-contar]').forEach((el) => { el.textContent = el.dataset.contar; });
   }
 
-  /* ─────────── el bucle del scroll ─────────── */
-  const portada = $('.portada'), pistaPortada = $('.portada-pista');
-  let recorrido = 0, ultimoCentro = -1;
-
-  const medir = () => {
-    recorrido = Math.max(0, tira.scrollWidth - innerWidth + innerWidth * 0.05);
-    tiraPista.style.height = `${innerHeight + recorrido * 1.1}px`;
+  /* ─────────── la tira se arrastra con el dedo o el ratón ─────────── */
+  let agarrado = false, x0 = 0, s0 = 0;
+  tira.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;      // el dedo ya lo hace solo
+    agarrado = true; x0 = e.clientX; s0 = tira.scrollLeft;
+    tira.classList.add('arrastrando');
+    tira.setPointerCapture(e.pointerId);
+  });
+  tira.addEventListener('pointermove', (e) => {
+    if (!agarrado) return;
+    e.preventDefault();
+    tira.scrollLeft = s0 - (e.clientX - x0);
+  });
+  const soltar = (e) => {
+    if (!agarrado) return;
+    agarrado = false;
+    tira.classList.remove('arrastrando');
+    /* si de verdad arrastró, el clic que viene detrás no debe abrir el enlace */
+    if (Math.abs(e.clientX - x0) > 6) tira.addEventListener('click', (c) => c.preventDefault(), { once: true, capture: true });
   };
+  tira.addEventListener('pointerup', soltar);
+  tira.addEventListener('pointercancel', soltar);
+
+  /* la barrita de debajo dice por dónde va la tira */
+  const marcarTira = () => {
+    const total = tira.scrollWidth - tira.clientWidth;
+    tiraBarra.style.width = `${total > 0 ? (tira.scrollLeft / total) * 100 : 0}%`;
+    const mitad = tira.getBoundingClientRect().left + tira.clientWidth / 2;
+    let cerca = 0, dist = Infinity;
+    tarjetas.forEach((t, i) => {
+      const r = t.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - mitad);
+      if (d < dist) { dist = d; cerca = i; }
+    });
+    tarjetas.forEach((t, i) => t.classList.toggle('centro', i === cerca));
+  };
+  tira.addEventListener('scroll', () => requestAnimationFrame(marcarTira), { passive: true });
+  marcarTira();
+
+  /* ─────────── el scroll de la página: solo baja, nunca se traba ─────────── */
+  const portada = $('.portada');
 
   const dibujar = () => {
     const y = scrollY;
     const alto = document.documentElement.scrollHeight - innerHeight;
     navProgreso.style.width = `${(y / Math.max(alto, 1)) * 100}%`;
     nav.classList.toggle('pegado', y > innerHeight * 0.55);
-
-    if (!quieto) {
-      const rp = pistaPortada.getBoundingClientRect();
-      portada.style.setProperty('--p', limitar(-rp.top / Math.max(rp.height - innerHeight, 1)).toFixed(4));
-    }
-
-    const rt = tiraPista.getBoundingClientRect();
-    if (rt.top < innerHeight && rt.bottom > 0) {
-      const p = limitar(-rt.top / Math.max(rt.height - innerHeight, 1));
-      tira.style.transform = `translate3d(${-p * recorrido}px,0,0)`;
-      tiraBarra.style.width = `${p * 100}%`;
-
-      const mitad = innerWidth / 2;
-      let cerca = 0, dist = Infinity;
-      tarjetas.forEach((t, i) => {
-        const r = t.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - mitad);
-        if (d < dist) { dist = d; cerca = i; }
-      });
-      if (cerca !== ultimoCentro) {
-        tarjetas.forEach((t, i) => t.classList.toggle('centro', i === cerca));
-        ultimoCentro = cerca;
-      }
-    }
+    /* la portada se aleja mientras la dejas atrás; al salir de pantalla, quieta */
+    if (!quieto) portada.style.setProperty('--p', limitar(y / innerHeight).toFixed(4));
   };
 
   let pedido = false;
@@ -239,24 +250,9 @@
     pedido = true;
     requestAnimationFrame(() => { pedido = false; dibujar(); });
   }, { passive: true });
-  addEventListener('resize', () => { medir(); dibujar(); });
-  /* las fotos de la tira llegan con su propio ancho: hay que volver a medir */
-  addEventListener('load', () => { medir(); dibujar(); });
-  $$('img', tira).forEach((im) => im.addEventListener('load', medir, { once: true }));
-  medir();
+  addEventListener('resize', () => { dibujar(); marcarTira(); });
+  addEventListener('load', () => { dibujar(); marcarTira(); });
   dibujar();
-
-  /* ─────────── selector de tipografía (solo en la propuesta) ─────────── */
-  const guardada = localStorage.getItem('cce-tipo') || '1';
-  document.documentElement.dataset.tipo = guardada;
-  $$('#tipos button').forEach((b) => {
-    b.classList.toggle('on', b.dataset.tipo === guardada);
-    b.addEventListener('click', () => {
-      document.documentElement.dataset.tipo = b.dataset.tipo;
-      localStorage.setItem('cce-tipo', b.dataset.tipo);
-      $$('#tipos button').forEach((o) => o.classList.toggle('on', o === b));
-    });
-  });
 
   /* el video de la portada: en móvil a veces no arranca hasta el primer toque */
   const video = $('#video');

@@ -14,18 +14,17 @@
   --apagado:#95919f;
   --oro:#e0bd68;
   --wa:#1fbf68;
-  --logo:'Outfit',system-ui,sans-serif;     /* el lockup siempre va en la del logo */
-  --disp:'Cormorant Garamond',Georgia,serif;
-  --texto:'Jost',system-ui,sans-serif;
+  /* Una sola familia en toda la pagina: la del logo. Los titulares usan
+     los pesos finos y el espaciado ancho de "ENTERTAINMENT"; el texto
+     corrido, el peso normal. Nada de serif. */
+  --logo:'Outfit',system-ui,sans-serif;
+  --disp:'Outfit',system-ui,sans-serif;
+  --texto:'Outfit',system-ui,sans-serif;
   --suave:cubic-bezier(.22,.8,.24,1);
   --nav:72px;
-  --t-h2:clamp(2.3rem,5.4vw,4.4rem);
-  --t-peso:400;
+  --t-h2:clamp(2rem,4.6vw,3.6rem);
+  --t-peso:300;
 }
-html[data-tipo="2"]{--disp:'Syne',system-ui,sans-serif;--texto:'Inter',system-ui,sans-serif;
-                    --t-h2:clamp(1.9rem,4.3vw,3.4rem);--t-peso:600}
-html[data-tipo="3"]{--disp:'Outfit',system-ui,sans-serif;--texto:'Inter',system-ui,sans-serif;
-                    --t-h2:clamp(2rem,4.6vw,3.6rem);--t-peso:500}
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--negro)}
@@ -47,7 +46,7 @@ ol,ul{list-style:none}
      stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 
 .titulo{font-family:var(--disp);font-weight:var(--t-peso);font-size:var(--t-h2);
-        line-height:1.02;letter-spacing:-.02em}
+        line-height:1.06;letter-spacing:-.015em}
 .kicker{font-family:var(--texto);font-size:.7rem;font-weight:500;letter-spacing:.34em;
         text-transform:uppercase;color:var(--apagado);display:flex;align-items:center;gap:13px}
 .kicker i{font-style:normal;color:var(--oro);letter-spacing:.08em}
@@ -93,14 +92,11 @@ ol,ul{list-style:none}
 .burger[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 
 /* ═════════ PORTADA ═════════ */
-.portada{--p:0}
-.portada-pista{height:185vh;position:relative}
-.portada-fija{position:sticky;top:0;height:100vh;overflow:hidden;
-              display:flex;align-items:center;justify-content:center}
+.portada{--p:0;position:relative;height:100vh;overflow:hidden;
+          display:flex;align-items:center;justify-content:center}
+/* el video se aleja despacio mientras bajas: se nota, pero no estorba */
 .marco{position:absolute;inset:0;overflow:hidden;
-       border-radius:calc(var(--p) * 24px);
-       transform:scale(calc(1 - var(--p) * .16)) translateY(calc(var(--p) * -2vh));
-       will-change:transform}
+       transform:scale(calc(1 + var(--p) * .1));will-change:transform}
 .marco-video{width:100%;height:100%;object-fit:cover}
 /* el velo tiene que ser lo bastante oscuro como para que el logo blanco
    se lea TAMBIEN en los fotogramas claros del video */
@@ -163,14 +159,20 @@ ol,ul{list-style:none}
 .foto-pie span{color:var(--apagado);font-size:.8rem}
 
 /* ═════════ TIRA DE TEMÁTICAS ═════════ */
-.tira-bloque{border-top:1px solid var(--linea);background:var(--negro)}
-.tira-pista{position:relative;height:400vh}
-.tira-fija{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
-           justify-content:center;gap:28px;overflow:hidden}
+/* La tira se arrastra con el dedo o con la rueda ENCIMA de ella.
+   La pagina nunca deja de bajar: no hay nada pegado al scroll. */
+.tira-bloque{border-top:1px solid var(--linea);background:var(--negro);
+             padding:clamp(70px,9vw,120px) 0}
 .tira-cabeza{display:flex;flex-direction:column;gap:10px}
 .tira-cabeza .titulo{font-size:clamp(1.9rem,4vw,3.2rem)}
 .tira-cabeza .lead{font-size:.98rem}
-.tira{display:flex;gap:16px;padding-left:5vw;will-change:transform}
+.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;
+       padding:34px max(5vw,calc((100% - 1320px)/2)) 12px;cursor:grab;
+       overscroll-behavior-x:contain;
+       scrollbar-width:none;-ms-overflow-style:none}
+.tira::-webkit-scrollbar{display:none}   /* la barra de abajo ya dice por donde va */
+.tira.arrastrando{cursor:grabbing;scroll-snap-type:none}
+.tt{scroll-snap-align:center}
 .tt{position:relative;flex:0 0 auto;border-radius:14px;overflow:hidden;
     border:1px solid var(--linea);background:var(--panel);transition:border-color .5s}
 .tt img{height:clamp(300px,46vh,500px);width:auto;max-width:none}
@@ -178,7 +180,7 @@ ol,ul{list-style:none}
         background:linear-gradient(to top,rgba(8,8,11,.92),rgba(8,8,11,0))}
 .tt-pie b{display:block;font-family:var(--disp);font-size:1.35rem;font-weight:var(--t-peso)}
 .tt.centro{border-color:var(--oro)}
-.tira-barra{width:min(1320px,90%);margin:0 auto;height:1px;background:var(--linea);position:relative}
+.tira-barra{width:min(1320px,90%);margin:6px auto 0;height:1px;background:var(--linea);position:relative}
 .tira-barra span{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--oro)}
 
 /* ═════════ CATÁLOGO (mosaico: ancho fijo, alto libre) ═════════ */
@@ -263,13 +265,6 @@ ol,ul{list-style:none}
 .visor-ant{left:2.5vw}.visor-sig{right:2.5vw}
 .visor-x:hover,.visor-nav:hover{background:rgba(255,255,255,.16)}
 
-/* ═════════ selector de tipografía (solo en la propuesta) ═════════ */
-.tipos{position:fixed;left:16px;bottom:16px;z-index:150;display:flex;align-items:center;gap:7px;
-       background:rgba(10,10,14,.9);backdrop-filter:blur(12px);border:1px solid var(--linea);
-       border-radius:999px;padding:7px 10px 7px 15px;font-size:.72rem;color:var(--apagado)}
-.tipos button{background:none;border:1px solid var(--linea);color:var(--apagado);
-              border-radius:999px;padding:5px 11px;font-size:.72rem;cursor:pointer;transition:.25s}
-.tipos button.on{border-color:var(--oro);color:var(--oro)}
 
 /* ═════════ entradas ═════════ */
 [data-sube]{opacity:0;transform:translateY(22px);
@@ -299,10 +294,9 @@ ol,ul{list-style:none}
   .burger{display:flex}
   .nav .btn-sm{display:none}
   .cifras-fila{grid-template-columns:1fr;gap:40px}
-  .portada-pista{height:150vh}
+  .portada{height:100svh}
   .tira-pista{height:320vh}
   .pie-portada .pie-dato:first-child{display:none}
-  .tipos{left:10px;bottom:10px;padding:5px 8px 5px 11px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
