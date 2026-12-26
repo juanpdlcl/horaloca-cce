@@ -9,11 +9,12 @@
    recortados de las fotos reales del show (assets/img/deco).
    ═══════════════════════════════════════════ */
 (() => {
-  /* En la rama navidad-local va ENCENDIDO: esta rama ES la vista previa de
-     Navidad, asi que la pagina abre navidena sin tener que anadir nada a la
-     direccion. Para verla sin Navidad, ?navidad=0.
-     En main no existe este archivo, asi que lo publicado no se entera. */
-  const ENCENDIDO = true;
+  /* APAGADO desde el 26-dic-2026: pasada la Navidad, la pagina vuelve a su
+     cara de siempre (portada con el video normal, Disco Ball de principal y
+     Brazil plateado). El modo entero queda intacto aqui dentro: para el
+     proximo diciembre basta con volver a poner true.
+     Para verlo sin publicarlo, ?navidad=1 en la direccion. */
+  const ENCENDIDO = false;
 
   const url = new URLSearchParams(location.search);
   const f = url.get('navidad');
