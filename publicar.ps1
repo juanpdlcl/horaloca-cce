@@ -18,7 +18,7 @@ if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
 New-Item -ItemType Directory -Path $dist | Out-Null
 
 # Lo que SI va publicado
-$carpetas = @("assets", "css", "js", "cotiza", "admin")
+$carpetas = @("assets", "css", "js", "cotiza", "admin", "propuesta")
 $archivos = @("index.html", "sw.js", "_headers", "_redirects",
               "CC-Entertainment-Catalogo-Tematicas.pdf",
               "CC-Entertainment-Catalogo-Navidad.pdf")

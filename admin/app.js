@@ -965,7 +965,7 @@ async function descargaWord() {
   /* el logo va incrustado en el archivo */
   let logo = null;
   try {
-    const r = await fetch('/assets/img/logo-doc.png');
+    const r = await fetch('assets/img/logo-doc.png');
     if (r.ok) logo = new Uint8Array(await r.arrayBuffer());
   } catch (_) { logo = null; }
   const ANCHO_EMU = 1600200, ALTO_EMU = Math.round(1600200 / 1.2921);
