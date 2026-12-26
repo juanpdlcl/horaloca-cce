@@ -145,13 +145,15 @@ ol,ul{list-style:none}
 .fr b{font-family:var(--texto);font-weight:500;font-size:1rem;letter-spacing:.01em}
 
 /* ═════════ FILAS DE FOTOS (alto fijo, ancho libre = nada recortado) ═════════ */
-.fila-fotos{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
-            padding:38px max(5vw,calc((100% - 1320px)/2)) 10px;
+/* Rejilla quieta. Nada se desplaza de lado en esta pagina: las fotos
+   estan donde estan y se baja con el scroll normal. */
+.fila-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;
+            
             height:auto;scrollbar-width:thin}
-.foto{position:relative;flex:0 0 auto;scroll-snap-align:center;display:block;
+.foto{position:relative;display:block;
       border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:var(--panel);
       transition:border-color .45s,transform .6s var(--suave)}
-.foto img{height:clamp(330px,50vh,540px);width:auto;max-width:none}
+.foto img{width:100%;height:auto}   /* la foto entera, nunca recortada */
 .foto:hover{border-color:var(--linea-f);transform:translateY(-4px)}
 .foto-pie{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;
           background:linear-gradient(to top,rgba(8,8,11,.92),rgba(8,8,11,0))}
@@ -159,30 +161,6 @@ ol,ul{list-style:none}
 .foto-pie span{color:var(--apagado);font-size:.8rem}
 
 /* ═════════ TIRA DE TEMÁTICAS ═════════ */
-/* La tira se arrastra con el dedo o con la rueda ENCIMA de ella.
-   La pagina nunca deja de bajar: no hay nada pegado al scroll. */
-.tira-bloque{border-top:1px solid var(--linea);background:var(--negro);
-             padding:clamp(70px,9vw,120px) 0}
-.tira-cabeza{display:flex;flex-direction:column;gap:10px}
-.tira-cabeza .titulo{font-size:clamp(1.9rem,4vw,3.2rem)}
-.tira-cabeza .lead{font-size:.98rem}
-.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;
-       padding:34px max(5vw,calc((100% - 1320px)/2)) 12px;cursor:grab;
-       overscroll-behavior-x:contain;
-       scrollbar-width:none;-ms-overflow-style:none}
-.tira::-webkit-scrollbar{display:none}   /* la barra de abajo ya dice por donde va */
-.tira.arrastrando{cursor:grabbing;scroll-snap-type:none}
-.tt{scroll-snap-align:center}
-.tt{position:relative;flex:0 0 auto;border-radius:14px;overflow:hidden;
-    border:1px solid var(--linea);background:var(--panel);transition:border-color .5s}
-.tt img{height:clamp(300px,46vh,500px);width:auto;max-width:none}
-.tt-pie{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;
-        background:linear-gradient(to top,rgba(8,8,11,.92),rgba(8,8,11,0))}
-.tt-pie b{display:block;font-family:var(--disp);font-size:1.35rem;font-weight:var(--t-peso)}
-.tt.centro{border-color:var(--oro)}
-.tira-barra{width:min(1320px,90%);margin:6px auto 0;height:1px;background:var(--linea);position:relative}
-.tira-barra span{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--oro)}
-
 /* ═════════ CATÁLOGO (mosaico: ancho fijo, alto libre) ═════════ */
 .catalogo{border-top:1px solid var(--linea)}
 .cat-cabeza{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -295,7 +273,6 @@ ol,ul{list-style:none}
   .nav .btn-sm{display:none}
   .cifras-fila{grid-template-columns:1fr;gap:40px}
   .portada{height:100svh}
-  .tira-pista{height:320vh}
   .pie-portada .pie-dato:first-child{display:none}
 }
 @media(prefers-reduced-motion:reduce){

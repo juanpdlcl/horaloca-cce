@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 
@@ -38,7 +38,6 @@
     <nav class="nav-links" id="navLinks">
       <a href="#destacados">Destacados</a>
       <a href="#tematicas">Temáticas</a>
-      <a href="#catalogo">Catálogo</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -100,26 +99,15 @@
   <div class="fila-fotos" id="filaDestacados"><!-- JS --></div>
 </section>
 
-<!-- ═══════ TEMÁTICAS · tira que avanza con el scroll ═══════ -->
-<section class="tira-bloque" id="tematicas">
-      <div class="caja tira-cabeza">
-        <p class="kicker"><i>01</i>Temáticas</p>
-        <h2 class="titulo">Un universo para cada evento</h2>
-        <p class="lead">Cada show se ambienta de pies a cabeza: vestuario, utilería, música y
-          personajes. Todo lo que ves es producción propia.</p>
-      </div>
-      <div class="tira" id="tira"><!-- JS --></div>
-      <div class="tira-barra"><span id="tiraBarra"></span></div>
-</section>
-
-<!-- ═══════ CATÁLOGO COMPLETO ═══════ -->
-<section class="bloque catalogo" id="catalogo">
+<!-- ═══════ TEMÁTICAS · el catálogo completo, quieto ═══════ -->
+<section class="bloque catalogo" id="tematicas">
   <div class="caja cat-cabeza">
     <div>
-      <p class="kicker"><i>02</i>Catálogo</p>
-      <h2 class="titulo">Todas las temáticas</h2>
-      <p class="lead">Cuarenta y ocho ambientaciones listas. ¿Tienes otra idea?
-        Producimos cualquier temática a la medida de tu evento.</p>
+      <p class="kicker"><i>01</i>Temáticas</p>
+      <h2 class="titulo">Un universo para cada evento</h2>
+      <p class="lead">Cada show se ambienta de pies a cabeza: vestuario, utilería, música y
+        personajes. Todo lo que ves es producción propia, y producimos cualquier
+        temática a la medida de tu evento.</p>
     </div>
     <label class="cat-buscar">
       <svg class="ico"><use href="#i-buscar"/></svg>
@@ -141,7 +129,7 @@
   <canvas id="lienzo3d" aria-hidden="true"></canvas>
   <div class="caja exp-in">
     <div class="exp-texto">
-      <p class="kicker"><i>03</i>Experiencia</p>
+      <p class="kicker"><i>02</i>Experiencia</p>
       <h2 class="titulo">Convertimos tu evento en un espectáculo</h2>
       <p class="lead">Somos CC Entertainment: producimos horas locas y shows temáticos con
         vestuario de producción propia, coreografías profesionales y una energía que levanta
@@ -198,7 +186,6 @@
       <h4>Secciones</h4>
       <a href="#destacados">Destacados</a>
       <a href="#tematicas">Temáticas</a>
-      <a href="#catalogo">Catálogo</a>
       <a href="../cotiza/">Cotiza con nosotros</a>
     </div>
   </div>
@@ -213,7 +200,7 @@
   <button class="visor-nav visor-sig" id="visorSig" aria-label="Siguiente">›</button>
 </div>
 
-<script src="escena.js?v=3"></script>
+<script src="escena.js?v=4"></script>
 <script type="module" src="bola.js?v=3"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    CC ENTERTAINMENT · propuesta de rediseño
    Todo el movimiento pasa por un solo bucle de animación, y
    todas las fotos se montan desde aquí para que ninguna lleve
-   recorte: la fila fija el alto, el mosaico fija el ancho.
+   recorte: cada foto conserva su forma. Nada se desplaza de lado.
    ═══════════════════════════════════════════════════════════ */
 (() => {
   'use strict';
@@ -72,35 +72,10 @@
     { img: `${T}/brasil-plata/grupo.jpg`, n: 'Brazil Blanco con Plateado', s: 'Carnaval blanco y plateado completo' },
   ];
 
-  /* los que van en la tira de arriba: los 16 primeros del catálogo */
-  const TIRA = TEMAS.slice(0, 16);
-
-  /* ─────────── nav ─────────── */
-  const nav = $('#nav'), navProgreso = $('#navProgreso');
-  const burger = $('#burger'), enlaces = $('#navLinks');
-  burger.addEventListener('click', () => {
-    const abierto = enlaces.classList.toggle('abierto');
-    burger.setAttribute('aria-expanded', String(abierto));
-  });
-  $$('#navLinks a').forEach((a) => a.addEventListener('click', () => {
-    enlaces.classList.remove('abierto');
-    burger.setAttribute('aria-expanded', 'false');
-  }));
-
-  /* ─────────── destacados ─────────── */
   $('#filaDestacados').innerHTML = DESTACADOS.map((d) =>
     `<a class="foto" href="../cotiza/" aria-label="Ordenar el paquete ${d.n}">` +
     `<img src="${d.img}" alt="Paquete ${d.n}" loading="lazy" decoding="async">` +
     `<span class="foto-pie"><b>${d.n}</b><span>${d.s}</span></span></a>`).join('');
-
-  /* ─────────── tira ─────────── */
-  const tira = $('#tira'), tiraBarra = $('#tiraBarra');
-  tira.innerHTML = TIRA.map((t) =>
-    `<a class="tt" href="../cotiza/" aria-label="Ver ${t.n} en el cotizador">` +
-    `<img src="${T}/${t.c}/t-01.jpg" srcset="${T}/${t.c}/t-01.jpg 1x, ${T}/${t.c}/01.jpg 2x"` +
-    ` alt="Temática ${t.n}" loading="lazy" decoding="async">` +
-    `<span class="tt-pie"><b>${t.n}</b></span></a>`).join('');
-  const tarjetas = $$('.tt', tira);
 
   /* ─────────── mosaico del catálogo ─────────── */
   const mosaico = $('#mosaico'), vacio = $('#catVacio');
@@ -193,45 +168,6 @@
     $$('[data-contar]').forEach((el) => { el.textContent = el.dataset.contar; });
   }
 
-  /* ─────────── la tira se arrastra con el dedo o el ratón ─────────── */
-  let agarrado = false, x0 = 0, s0 = 0;
-  tira.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') return;      // el dedo ya lo hace solo
-    agarrado = true; x0 = e.clientX; s0 = tira.scrollLeft;
-    tira.classList.add('arrastrando');
-    tira.setPointerCapture(e.pointerId);
-  });
-  tira.addEventListener('pointermove', (e) => {
-    if (!agarrado) return;
-    e.preventDefault();
-    tira.scrollLeft = s0 - (e.clientX - x0);
-  });
-  const soltar = (e) => {
-    if (!agarrado) return;
-    agarrado = false;
-    tira.classList.remove('arrastrando');
-    /* si de verdad arrastró, el clic que viene detrás no debe abrir el enlace */
-    if (Math.abs(e.clientX - x0) > 6) tira.addEventListener('click', (c) => c.preventDefault(), { once: true, capture: true });
-  };
-  tira.addEventListener('pointerup', soltar);
-  tira.addEventListener('pointercancel', soltar);
-
-  /* la barrita de debajo dice por dónde va la tira */
-  const marcarTira = () => {
-    const total = tira.scrollWidth - tira.clientWidth;
-    tiraBarra.style.width = `${total > 0 ? (tira.scrollLeft / total) * 100 : 0}%`;
-    const mitad = tira.getBoundingClientRect().left + tira.clientWidth / 2;
-    let cerca = 0, dist = Infinity;
-    tarjetas.forEach((t, i) => {
-      const r = t.getBoundingClientRect();
-      const d = Math.abs(r.left + r.width / 2 - mitad);
-      if (d < dist) { dist = d; cerca = i; }
-    });
-    tarjetas.forEach((t, i) => t.classList.toggle('centro', i === cerca));
-  };
-  tira.addEventListener('scroll', () => requestAnimationFrame(marcarTira), { passive: true });
-  marcarTira();
-
   /* ─────────── el scroll de la página: solo baja, nunca se traba ─────────── */
   const portada = $('.portada');
 
@@ -250,8 +186,8 @@
     pedido = true;
     requestAnimationFrame(() => { pedido = false; dibujar(); });
   }, { passive: true });
-  addEventListener('resize', () => { dibujar(); marcarTira(); });
-  addEventListener('load', () => { dibujar(); marcarTira(); });
+  addEventListener('resize', dibujar);
+  addEventListener('load', dibujar);
   dibujar();
 
   /* el video de la portada: en móvil a veces no arranca hasta el primer toque */
