@@ -15,69 +15,69 @@
 
   /* ── el catálogo completo ── */
   const TEMAS = [
-    { c: 'espejos', n: 'Disco Ball' },
-    { c: 'dorado', n: 'Dorado' },
-    { c: 'brasil-plata', n: 'Brazil plateado' },
-    { c: 'led-show', n: 'Show LED' },
-    { c: 'carnaval', n: 'Carnaval dominicano' },
-    { c: 'matrix', n: 'Matrix' },
-    { c: 'vaca-inflable', n: 'Vaca inflable' },
-    { c: 'italiana', n: 'Italiana' },
-    { c: 'cabezones', n: 'Cabezones' },
-    { c: 'vegas', n: 'Viva las Vegas' },
-    { c: 'gatsby', n: 'Gatsby' },
-    { c: 'neon', n: 'Neón' },
-    { c: 'samba', n: 'Samba' },
-    { c: 'brazil', n: 'Brazil' },
-    { c: 'catrinas', n: 'Catrinas' },
-    { c: 'vogue', n: 'Vogue' },
-    { c: 'safari', n: 'Safari' },
-    { c: 'zanqueros-rd', n: 'Zancos dominicanos' },
-    { c: 'anos-80', n: 'Años 80' },
-    { c: 'africa', n: 'África' },
-    { c: 'alas-led', n: 'Alas LED' },
-    { c: 'anos-90', n: 'Años 90' },
-    { c: 'astronauta', n: 'Astronauta y alien' },
-    { c: 'bar-neon', n: 'Bar Neón' },
-    { c: 'bienvenida', n: 'Personajes de bienvenida' },
-    { c: 'blanca-navidad', n: 'Blanca Navidad' },
-    { c: 'brigeston', n: 'Bridgerton' },
-    { c: 'cocineros-show', n: 'Cocineros' },
-    { c: 'corazon', n: 'Personaje de corazón' },
-    { c: 'disco', n: 'Disco años 70' },
-    { c: 'dominicana', n: 'Dominicana' },
-    { c: 'feria-circo', n: 'Feria y circo' },
-    { c: 'hadas', n: 'Hadas' },
-    { c: 'hawaii', n: 'Hawái' },
-    { c: 'ingenieros', n: 'Ingenieros' },
-    { c: 'marchantas', n: 'Marchantas' },
-    { c: 'marineros', n: 'Marineros' },
-    { c: 'mimos', n: 'Mimos' },
-    { c: 'navidad', n: 'Navidad' },
-    { c: 'neon-2000', n: 'Neón 2000' },
-    { c: 'pelota', n: 'Pelota dominicana' },
-    { c: 'personaje-playa', n: 'Personaje de playa' },
-    { c: 'pilotos', n: 'Pilotos F1' },
-    { c: 'playa', n: 'Playa' },
-    { c: 'porristas', n: 'Porristas' },
-    { c: 'robot-espejo', n: 'Robot de espejos' },
-    { c: 'salsa', n: 'Salsa' },
-    { c: 'shine-gold', n: 'Shine Gold' },
-    { c: 'tropical', n: 'Tropical' },
-    { c: 'tropical-cuba', n: 'Tropical Cuba' },
+    { c: 'espejos', n: 'Disco Ball', w: 390, h: 520 },
+    { c: 'dorado', n: 'Dorado', w: 390, h: 520 },
+    { c: 'brasil-plata', n: 'Brazil plateado', w: 520, h: 223 },
+    { c: 'led-show', n: 'Show LED', w: 390, h: 520 },
+    { c: 'carnaval', n: 'Carnaval dominicano', w: 512, h: 342 },
+    { c: 'matrix', n: 'Matrix', w: 416, h: 520 },
+    { c: 'vaca-inflable', n: 'Vaca inflable', w: 390, h: 520 },
+    { c: 'italiana', n: 'Italiana', w: 390, h: 520 },
+    { c: 'cabezones', n: 'Cabezones', w: 390, h: 520 },
+    { c: 'vegas', n: 'Viva las Vegas', w: 390, h: 520 },
+    { c: 'gatsby', n: 'Gatsby', w: 390, h: 520 },
+    { c: 'neon', n: 'Neón', w: 240, h: 520 },
+    { c: 'samba', n: 'Samba', w: 520, h: 516 },
+    { c: 'brazil', n: 'Brazil', w: 390, h: 520 },
+    { c: 'catrinas', n: 'Catrinas', w: 390, h: 520 },
+    { c: 'vogue', n: 'Vogue', w: 416, h: 520 },
+    { c: 'safari', n: 'Safari', w: 346, h: 520 },
+    { c: 'zanqueros-rd', n: 'Zancos dominicanos', w: 390, h: 520 },
+    { c: 'anos-80', n: 'Años 80', w: 296, h: 520 },
+    { c: 'africa', n: 'África', w: 331, h: 520 },
+    { c: 'alas-led', n: 'Alas LED', w: 390, h: 520 },
+    { c: 'anos-90', n: 'Años 90', w: 390, h: 520 },
+    { c: 'astronauta', n: 'Astronauta y alien', w: 390, h: 520 },
+    { c: 'bar-neon', n: 'Bar Neón', w: 390, h: 520 },
+    { c: 'bienvenida', n: 'Personajes de bienvenida', w: 390, h: 520 },
+    { c: 'blanca-navidad', n: 'Blanca Navidad', w: 390, h: 520 },
+    { c: 'brigeston', n: 'Bridgerton', w: 347, h: 520 },
+    { c: 'cocineros-show', n: 'Cocineros', w: 390, h: 520 },
+    { c: 'corazon', n: 'Personaje de corazón', w: 330, h: 520 },
+    { c: 'disco', n: 'Disco años 70', w: 390, h: 520 },
+    { c: 'dominicana', n: 'Dominicana', w: 411, h: 520 },
+    { c: 'feria-circo', n: 'Feria y circo', w: 416, h: 520 },
+    { c: 'hadas', n: 'Hadas', w: 347, h: 520 },
+    { c: 'hawaii', n: 'Hawái', w: 296, h: 520 },
+    { c: 'ingenieros', n: 'Ingenieros', w: 390, h: 520 },
+    { c: 'marchantas', n: 'Marchantas', w: 512, h: 342 },
+    { c: 'marineros', n: 'Marineros', w: 390, h: 520 },
+    { c: 'mimos', n: 'Mimos', w: 390, h: 520 },
+    { c: 'navidad', n: 'Navidad', w: 520, h: 506 },
+    { c: 'neon-2000', n: 'Neón 2000', w: 390, h: 520 },
+    { c: 'pelota', n: 'Pelota dominicana', w: 390, h: 520 },
+    { c: 'personaje-playa', n: 'Personaje de playa', w: 390, h: 520 },
+    { c: 'pilotos', n: 'Pilotos F1', w: 390, h: 520 },
+    { c: 'playa', n: 'Playa', w: 390, h: 520 },
+    { c: 'porristas', n: 'Porristas', w: 520, h: 398 },
+    { c: 'robot-espejo', n: 'Robot de espejos', w: 390, h: 520 },
+    { c: 'salsa', n: 'Salsa', w: 390, h: 520 },
+    { c: 'shine-gold', n: 'Shine Gold', w: 390, h: 520 },
+    { c: 'tropical', n: 'Tropical', w: 390, h: 520 },
+    { c: 'tropical-cuba', n: 'Tropical Cuba', w: 390, h: 520 },
     { c: 'vaqueros', n: 'Vaqueros' }
   ];
 
   /* ── los tres paquetes destacados (fotos tal cual, sin recorte) ── */
   const DESTACADOS = [
-    { img: '../assets/img/destacado/dorado-4.jpg',      n: 'Gold',   s: 'El paquete dorado completo' },
-    { img: `${T}/espejos/main.jpg`,                     n: 'Disco Ball', s: 'El paquete plateado completo' },
-    { img: `${T}/brasil-plata/grupo.jpg`, n: 'Brazil Blanco con Plateado', s: 'Carnaval blanco y plateado completo' },
+    { img: '../assets/img/destacado/dorado-4.jpg', w: 900, h: 675,      n: 'Gold',   s: 'El paquete dorado completo' },
+    { img: `${T}/espejos/main.jpg`, w: 1200, h: 675,                     n: 'Disco Ball', s: 'El paquete plateado completo' },
+    { img: `${T}/brasil-plata/grupo.jpg`, w: 1402, h: 1122, n: 'Brazil Blanco con Plateado', s: 'Carnaval blanco y plateado completo' },
   ];
 
   $('#filaDestacados').innerHTML = DESTACADOS.map((d) =>
     `<a class="foto" href="../cotiza/" aria-label="Ordenar el paquete ${d.n}">` +
-    `<img src="${d.img}" alt="Paquete ${d.n}" loading="lazy" decoding="async">` +
+    `<img src="${d.img}" alt="Paquete ${d.n}" width="${d.w}" height="${d.h}" loading="lazy" decoding="async">` +
     `<span class="foto-pie"><b>${d.n}</b><span>${d.s}</span></span></a>`).join('');
 
   /* ─────────── mosaico del catálogo ─────────── */
@@ -85,7 +85,7 @@
   mosaico.innerHTML = TEMAS.map((t, i) =>
     `<figure class="mt" data-i="${i}" data-busca="${t.n.toLowerCase()} ${t.c}" tabindex="0" role="button"` +
     ` aria-label="Ver la foto de ${t.n}">` +
-    `<img src="${T}/${t.c}/t-01.jpg" alt="Temática ${t.n}" loading="lazy" decoding="async">` +
+    `<img src="${T}/${t.c}/t-01.jpg" alt="Temática ${t.n}" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">` +
     `<figcaption>${t.n}</figcaption></figure>`).join('');
 
   const buscar = $('#catBuscar');
@@ -102,6 +102,7 @@
 
   /* ─────────── visor: la foto grande, entera ─────────── */
   const visor = $('#visor'), visorImg = $('#visorImg'), visorPie = $('#visorPie');
+  let vuelveA = null;   /* a donde devolver el foco al cerrar */
   let actual = 0;
   const abrir = (i) => {
     actual = (i + TEMAS.length) % TEMAS.length;
@@ -109,10 +110,20 @@
     visorImg.src = `${T}/${t.c}/01.jpg`;
     visorImg.alt = `Temática ${t.n}`;
     visorPie.textContent = t.n;
+    if (visor.hidden) vuelveA = document.activeElement;
     visor.hidden = false;
+    /* el resto de la pagina queda fuera del foco mientras el visor esta abierto */
+    $$('body > *:not(#visor)').forEach((e) => e.setAttribute('inert', ''));
+    $('#visorX').focus();
     document.body.style.overflow = 'hidden';
   };
-  const cerrar = () => { visor.hidden = true; document.body.style.overflow = ''; };
+  const cerrar = () => {
+    visor.hidden = true;
+    document.body.style.overflow = '';
+    $$('body > *[inert]').forEach((e) => e.removeAttribute('inert'));
+    if (vuelveA && vuelveA.isConnected) vuelveA.focus();
+    vuelveA = null;
+  };
   mosaico.addEventListener('click', (e) => {
     const f = e.target.closest('.mt');
     if (f) abrir(Number(f.dataset.i));
@@ -170,6 +181,17 @@
   } else {
     $$('[data-contar]').forEach((el) => { el.textContent = el.dataset.contar; });
   }
+
+
+  /* ─────────── el menú del móvil ─────────── */
+  const burger = $('#burger'), navLinks = $('#navLinks');
+  const menu = (abierto) => {
+    navLinks.classList.toggle('abierto', abierto);
+    burger.setAttribute('aria-expanded', String(abierto));
+  };
+  burger.addEventListener('click', () => menu(!navLinks.classList.contains('abierto')));
+  $$('a', navLinks).forEach((a) => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
 
   /* ─────────── el scroll de la página: solo baja, nunca se traba ─────────── */
   const portada = $('.portada');
