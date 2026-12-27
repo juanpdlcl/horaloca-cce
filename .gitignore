@@ -1,3 +1,6 @@
 .nv-origen/
 dist/
 _pruebas/
+
+# el paquete que se sube a mano a Cloudflare
+cc-entertainment-sitio.zip
