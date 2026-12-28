@@ -1023,6 +1023,35 @@ document.querySelectorAll('.gallery video, .photo-main video').forEach((v) => {
 const heroVideo = $('heroVideo');
 if (heroVideo) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Dos montajes del mismo clip, igual que en Navidad. El original es vertical
+     (720x1280): en una pantalla de computadora el navegador lo estira para
+     cubrir y se come dos tercios de la imagen, justo donde estan las caras.
+     Por encima de 0.7 de proporcion va el recorte horizontal, ya encuadrado
+     donde toca; por debajo (telefono de pie) va el vertical, mas liviano.
+     Se vuelve a elegir si se gira el aparato.
+     En modo Navidad no se toca: navidad.js pone sus propios dos videos. */
+  if (!document.documentElement.classList.contains('navidad')) {
+    const anchoMQ = matchMedia('(min-aspect-ratio: 7/10)');
+    let puesto = null;
+    const ponHero = () => {
+      const ancho = anchoMQ.matches;
+      if (ancho === puesto) return;            // no recargar si no cambia
+      puesto = ancho;
+      const fuente = heroVideo.querySelector('source');
+      if (fuente) fuente.src = ancho ? 'assets/hero-wide.mp4' : 'assets/hero-tall.mp4';
+      heroVideo.poster = ancho ? 'assets/img/hero-poster-ancho.jpg'
+                               : 'assets/img/hero-poster.jpg';
+      /* el recorte horizontal ya trae el encuadre subido: no hay que subirlo otra vez */
+      heroVideo.style.objectPosition = ancho ? '50% 50%' : '50% 22%';
+      heroVideo.load();
+      if (!reducedMotion) heroVideo.play().catch(() => {});
+    };
+    ponHero();
+    if (anchoMQ.addEventListener) anchoMQ.addEventListener('change', ponHero);
+    else anchoMQ.addListener(ponHero);         // navegadores viejos
+  }
+
   if (reducedMotion) heroVideo.pause();
   new IntersectionObserver((entries) => {
     entries.forEach((en) => {
