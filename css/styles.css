@@ -1608,3 +1608,157 @@ img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-
   /* la pastilla flotante se comia la linea de copyright al final */
   .footer-mini{padding-bottom:96px}
 }
+
+/* ═══════════════════════════════════════════════════════════
+   FONDO DEL HERO QUE CAMBIA + PLUMAS 3D + ESCENARIO DE TEMÁTICAS
+   ═══════════════════════════════════════════════════════════ */
+
+/* ═══════════ REJILLA DE TEMÁTICAS ═══════════
+   Todas a la vez. Cuatro columnas que no están alineadas entre sí y
+   que suben a distinta velocidad: eso es lo que la hace sentir viva.
+   Cada recuadro va pasando entre las fotos de SU tematica, cada uno
+   a su ritmo, para que nunca cambien todos juntos. */
+.tema-rejilla{
+  display:grid;gap:14px;align-items:start;margin-bottom:38px;
+}
+.tr-col{display:flex;flex-direction:column;gap:14px;will-change:transform}
+/* la segunda y la cuarta arrancan descolgadas: rompe la fila recta */
+.tr-col:nth-child(2){margin-top:34px}
+.tr-col:nth-child(4){margin-top:18px}
+
+.tt{
+  position:relative;display:block;overflow:hidden;
+  border-radius:var(--radius);background:var(--bg2);
+  aspect-ratio:var(--ar,3/4);
+  text-decoration:none;color:inherit;isolation:isolate;
+}
+.tt::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  border-radius:var(--radius);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+  background:linear-gradient(180deg,transparent 46%,rgba(8,8,12,.88) 100%);
+}
+.tt img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 28%;
+  opacity:0;transform:scale(1.015);
+  transition:opacity 1.1s ease,transform 1.1s var(--ease);
+}
+.tt img.on{opacity:1}
+.tt:hover img.on,.tt:focus-visible img.on{transform:scale(1.07)}
+.tt:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.tt-nombre{
+  position:absolute;left:15px;right:15px;bottom:13px;z-index:2;
+  font-family:var(--font-display);font-size:.95rem;font-weight:500;
+  letter-spacing:.005em;line-height:1.2;
+  transform:translateY(0);transition:transform .35s var(--ease);
+}
+.tt:hover .tt-nombre{transform:translateY(-3px)}
+.tt-n{
+  display:block;font-size:.62rem;font-weight:500;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:5px;
+}
+
+/* El numero de columnas lo decide main.js segun la pantalla y las
+   rellena todas: aqui no se esconde ninguna, porque esconder una
+   columna seria esconder temáticas en el telefono. */
+.tema-rejilla{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+@media(max-width:1000px){ .tema-rejilla{gap:12px} }
+@media(max-width:700px){
+  .tema-rejilla{gap:10px}
+  .tr-col:nth-child(2){margin-top:26px}
+  .tt-nombre{left:11px;right:11px;bottom:10px;font-size:.84rem}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOVIMIENTO LIGADO AL SCROLL
+   No es JavaScript: son líneas de tiempo de scroll nativas del
+   navegador. Corren fuera del hilo principal, así que no se traban
+   ni aunque la página esté cargando otra cosa. Donde el navegador
+   no las entiende, queda exactamente como antes (el .reveal de
+   siempre), sin un solo fallo.
+   ═══════════════════════════════════════════════════════════ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* ── Hilo de avance de lectura, arriba del todo ── */
+    .avance{
+      position:fixed;top:0;left:0;z-index:60;
+      width:100%;height:2px;background:var(--accent);
+      transform:scaleX(0);transform-origin:0 50%;
+      animation:avanzar linear both;
+      animation-timeline:scroll(root);
+    }
+    @keyframes avanzar{to{transform:scaleX(1)}}
+
+    /* ── El contenido entra conforme aparece, no de golpe al cruzar
+          una línea. El .reveal de JavaScript deja de mandar aquí. ── */
+    .reveal{
+      opacity:1;transform:none;transition:none;
+      animation:entrar linear both;
+      animation-timeline:view();
+      animation-range:entry 4% cover 26%;
+    }
+    .reveal.d1{animation-range:entry 7% cover 29%}
+    .reveal.d2{animation-range:entry 10% cover 32%}
+    .reveal.d3{animation-range:entry 13% cover 35%}
+    @keyframes entrar{
+      from{opacity:0;transform:translateY(32px)}
+      to{opacity:1;transform:none}
+    }
+
+    /* ── La portada se disuelve al entrar en la página, en vez de
+          limitarse a salir por arriba ── */
+    .hero-content{
+      animation:portadaSale linear both;
+      animation-timeline:scroll(root);
+      animation-range:0 92vh;
+    }
+    @keyframes portadaSale{
+      0%,42%{opacity:1;transform:none}
+      100%{opacity:0;transform:translateY(-46px) scale(.965)}
+    }
+    .hero-foot{
+      animation:pieSale linear both;
+      animation-timeline:scroll(root);
+      animation-range:0 40vh;
+    }
+    @keyframes pieSale{0%,35%{opacity:1}100%{opacity:0}}
+
+    /* ── Las fotos grandes se mueven un poco más despacio que la
+          página: eso es lo que da profundidad de verdad ── */
+    .photo-main,.feat-cover,.split-media{
+      animation:paralaje linear both;
+      animation-timeline:view();
+      animation-range:cover 0% cover 100%;
+    }
+    @keyframes paralaje{
+      from{transform:translateY(22px)}
+      to{transform:translateY(-22px)}
+    }
+
+    /* ── Cada columna de la rejilla sube a su propia velocidad.
+          Es el mismo truco de profundidad que usa el cine. ── */
+    .tr-col{
+      animation:columnaSube linear both;
+      animation-timeline:view();
+      animation-range:cover 0% cover 100%;
+    }
+    .tr-col:nth-child(1){--amp:30px}
+    .tr-col:nth-child(2){--amp:-16px}
+    .tr-col:nth-child(3){--amp:40px}
+    .tr-col:nth-child(4){--amp:8px}
+    @keyframes columnaSube{
+      from{transform:translateY(var(--amp,24px))}
+      to{transform:translateY(calc(var(--amp,24px) * -1))}
+    }
+
+    /* ── Los números de la ficha de servicios suben escalonados ── */
+    .feature-list > li{
+      animation:entrar linear both;
+      animation-timeline:view();
+      animation-range:entry 2% cover 24%;
+    }
+  }
+}

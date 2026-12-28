@@ -1119,3 +1119,115 @@ if (heroVideo) {
     });
   }, { threshold: 0.05 }).observe($('inicio'));
 }
+
+/* ═══════════════════════════════════════════════════════════
+   REJILLA DE TEMÁTICAS
+   Todas las temáticas a la vez, repartidas en columnas. Cada recuadro
+   va pasando entre las fotos de SU temática, con su propio reloj, para
+   que nunca cambien todas a la vez. Sale del mismo catálogo que el
+   cotizador, así que no hay dos listas que mantener.
+   ═══════════════════════════════════════════════════════════ */
+const temaRejilla = $('temaRejilla');
+if (temaRejilla && typeof THEMES !== 'undefined') {
+  const quietoR = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 'otra' es el comodín del cotizador ("Otra / por definir"): es una
+     opción para el cliente, no una temática que enseñar aquí. */
+  const soloFotos = (t) => (t.imgs || []).filter((x) => typeof x === 'string');
+  const ELENCO = THEMES
+    .filter((t) => t.id !== 'otra' && soloFotos(t).length)
+    .map((t) => ({ nombre: t.name, fotos: soloFotos(t), destacada: !t.more }))
+    // primero las principales, y dentro de cada grupo las que tienen más fotos
+    .sort((a, b) => (b.destacada - a.destacada) || (b.fotos.length - a.fotos.length))
+    .slice(0, 20);
+
+  const cuantasColumnas = () => (innerWidth < 700 ? 2 : innerWidth < 1000 ? 3 : 4);
+  // alturas alternadas: la rejilla no es una cuadrícula aburrida
+  const FORMAS = ['3/4', '1/1', '3/4.4', '4/5', '1/1.18', '3/4'];
+
+  let relojes = [];
+
+  function montar() {
+    relojes.forEach(clearInterval);
+    relojes = [];
+    temaRejilla.innerHTML = '';
+    const COLS = cuantasColumnas();
+    temaRejilla.style.setProperty('--cols', COLS);
+
+    const columnas = Array.from({ length: COLS }, () => {
+      const c = document.createElement('div');
+      c.className = 'tr-col';
+      temaRejilla.appendChild(c);
+      return c;
+    });
+
+    const porColumna = Math.ceil(ELENCO.length / COLS);
+    const recuadros = [];
+
+    ELENCO.forEach((t, i) => {
+      const a = document.createElement('a');
+      a.className = 'tt';
+      a.href = 'cotiza/';
+      a.style.setProperty('--ar', FORMAS[i % FORMAS.length]);
+      a.innerHTML = `<span class="tt-nombre"><span class="tt-n">${String(i + 1).padStart(2, '0')}</span>${t.nombre}</span>`;
+      a.setAttribute('aria-label', `${t.nombre} — ver en el cotizador`);
+
+      const img = document.createElement('img');
+      img.alt = ''; img.loading = i < 8 ? 'eager' : 'lazy'; img.decoding = 'async';
+      img.src = thumb(t.fotos[0]);
+      img.classList.add('on');
+      a.insertBefore(img, a.firstChild);
+
+      /* De arriba abajo por columna, no en zigzag: así los números se leen
+         01, 02, 03... bajando, que es como se lee una columna. */
+      columnas[Math.min(COLS - 1, Math.floor(i / porColumna))].appendChild(a);
+      recuadros.push({ caja: a, fotos: t.fotos, i: 0 });
+    });
+
+    if (quietoR) return;
+
+    let aLaVista = false;
+    new IntersectionObserver((ents) => {
+      ents.forEach((en) => { aLaVista = en.isIntersecting; });
+    }, { threshold: 0.03 }).observe(temaRejilla);
+
+    /* Cada recuadro cambia de foto por su cuenta. Los relojes arrancan
+       desfasados a propósito: si cambiaran todos juntos parecería una
+       diapositiva, que es justo lo que no queremos. */
+    recuadros.forEach((r, n) => {
+      if (r.fotos.length < 2) return;
+      const cada = 4200 + (n % 7) * 900;
+      setTimeout(() => {
+        relojes.push(setInterval(() => {
+          if (!aLaVista || document.hidden) return;
+          r.i = (r.i + 1) % r.fotos.length;
+          const nueva = document.createElement('img');
+          nueva.alt = ''; nueva.decoding = 'async';
+          nueva.src = thumb(r.fotos[r.i]);
+          r.caja.insertBefore(nueva, r.caja.firstChild);
+          const vieja = r.caja.querySelector('img.on');
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            nueva.classList.add('on');
+            if (vieja && vieja !== nueva) vieja.classList.remove('on');
+            setTimeout(() => {
+              [...r.caja.querySelectorAll('img:not(.on)')].forEach((x) => x.remove());
+            }, 1300);
+          }));
+        }, cada));
+      }, (n % 11) * 420);
+    });
+  }
+
+  montar();
+
+  // solo si de verdad cambia el número de columnas: girar el teléfono
+  // no tiene por qué rehacer nada si sigue habiendo dos
+  let cols = cuantasColumnas(), espera = 0;
+  addEventListener('resize', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      const n = cuantasColumnas();
+      if (n !== cols) { cols = n; montar(); }
+    }, 220);
+  });
+}
