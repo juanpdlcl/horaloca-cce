@@ -15,7 +15,7 @@ for d in assets css js cotiza propuesta; do
   cp -r "$d" dist/
 done
 
-for f in index.html sw.js _headers _redirects; do
+for f in index.html 404.html sw.js _headers _redirects; do
   cp "$f" dist/
 done
 
