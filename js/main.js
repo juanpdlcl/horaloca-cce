@@ -189,7 +189,13 @@ Object.keys(quote).forEach((key) => {
   if (!okService || !okTheme || !Number.isInteger(quote[key]) || quote[key] < 1) delete quote[key];
 });
 
-function save() { localStorage.setItem('cce-quote', JSON.stringify(quote)); }
+/* Con las cookies y datos de sitios bloqueados (Safari estricto, Firefox
+   estricto) setItem lanza y antes se llevaba por delante el cotizador
+   entero: no se podia ni agregar ni mandar el WhatsApp. La seleccion
+   vive en memoria igual; lo unico que se pierde es recordarla. */
+function save() {
+  try { localStorage.setItem('cce-quote', JSON.stringify(quote)); } catch (_) {}
+}
 function totalItems() { return Object.keys(quote).length; }
 
 /* notas específicas por elemento ("quiero el cabezón de Bad Bunny", etc.) */
@@ -197,7 +203,9 @@ let quoteNotes = {};
 try { quoteNotes = JSON.parse(localStorage.getItem('cce-notes') || '{}'); } catch (_) { quoteNotes = {}; }
 if (!quoteNotes || typeof quoteNotes !== 'object' || Array.isArray(quoteNotes)) quoteNotes = {};
 Object.keys(quoteNotes).forEach((k) => { if (!quote[k]) delete quoteNotes[k]; });
-function saveNotes() { localStorage.setItem('cce-notes', JSON.stringify(quoteNotes)); }
+function saveNotes() {
+  try { localStorage.setItem('cce-notes', JSON.stringify(quoteNotes)); } catch (_) {}
+}
 
 /* ─── COTIZADOR (solo cotiza.html) ─── */
 const servGrid = $('servGrid');
@@ -304,6 +312,16 @@ if (servGrid) {
     document.querySelectorAll('#themePick .pk-group').forEach((g) => {
       g.hidden = !g.querySelector('.pk:not([hidden])');
     });
+    /* los titulos decian "37 tematicas" aunque solo quedaran dos a la vista,
+       y contradecian al contador del buscador */
+    const cuenta = (caja) => caja.querySelectorAll('.pk:not([hidden])').length;
+    document.querySelectorAll('#themePick .pk-sec small').forEach((sm) => {
+      const n = cuenta(sm.closest('.pk-group'));
+      sm.textContent = `${n} ${n === 1 ? 'tem\u00e1tica' : 'tem\u00e1ticas'}`;
+    });
+    document.querySelectorAll('#themePick .pk-fam-t small').forEach((sm) => {
+      sm.textContent = String(cuenta(sm.closest('.pk-fam')));
+    });
     vacio.hidden = visibles > 0;
     contador.textContent = visibles === THEMES.length
       ? `${THEMES.length} temáticas disponibles`
@@ -317,7 +335,10 @@ if (servGrid) {
     const b = e.target.closest('.bcat');
     if (!b) return;
     catActiva = b.dataset.cat;
-    cats.querySelectorAll('.bcat').forEach((x) => x.classList.toggle('on', x === b));
+    cats.querySelectorAll('.bcat').forEach((x) => {
+      x.classList.toggle('on', x === b);
+      x.setAttribute('aria-pressed', String(x === b));   // el lector de pantalla tambien
+    });
     filtrar();
   });
   filtrar();
@@ -480,7 +501,7 @@ if (servGrid) {
         </div>
         <details class="cart-item-mas"${(quoteNotes[key] || '').trim() ? ' open' : ''}>
           <summary>Añadir una nota</summary>
-          <input class="cart-item-note" data-note="${key}" placeholder="Ej. quiero el cabezón de Karol G" value="${(quoteNotes[key] || '').replace(/"/g, '&quot;')}">
+          <input class="cart-item-note" data-note="${key}" aria-label="Nota para ${keyName(key)}" placeholder="Ej. quiero el cabezón de Karol G" value="${(quoteNotes[key] || '').replace(/"/g, '&quot;')}">
         </details>
       </div>`).join('');
   }
@@ -721,12 +742,13 @@ if (servGrid) {
       });
     }
 
-    const lines = items.map((it, i) => [
-      `${i + 1}) ${it.name}${it.qty > 1 ? ` ×${it.qty}` : ''}`,
-      ...(it.note ? [`   Detalle: ${it.note}`] : []),
-      `   Foto: ${new URL(it.img, document.baseURI).href}`,
-    ].join('\n'));
-    const msg = [
+    /* El mensaje viaja DENTRO de la direccion de wa.me, y WhatsApp lo corta
+       sin avisar cuando se pasa de largo. Con el catalogo entero elegido
+       (70 elementos) el texto llegaba a 7.400 caracteres: a Carolina le
+       entraba una cotizacion partida por la mitad y nadie se enteraba.
+       Se arma en tres escalones y se manda el mas completo que quepa. */
+    const TOPE = 1800;
+    const cabecera = [
       `*COTIZACIÓN #${ticket.id}* — CC Entertainment`,
       '',
       `*Nombre:* ${name}`,
@@ -736,27 +758,56 @@ if (servGrid) {
       `*Fecha:* ${ticket.date}`,
       '',
       '*Mi selección:*',
-      ...lines,
-      '',
-      'Enviado desde la página web.',
+    ];
+    const arma = (lineas, aviso) => [
+      ...cabecera, ...lineas,
+      ...(aviso ? ['', aviso] : []),
+      '', 'Enviado desde la página web.',
     ].join('\n');
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
-    // limpiar la selección: el ticket ya quedó guardado
-    quote = {};
-    quoteNotes = {};
-    saveNotes();
-    save();
-    syncUI();
-    closeCart();
-    showToast(`Ticket #${ticket.id} creado`);
+    const titulo = (it, i) => `${i + 1}) ${it.name}${it.qty > 1 ? ` ×${it.qty}` : ''}`;
+    const conFoto = items.map((it, i) => [
+      titulo(it, i),
+      ...(it.note ? [`   Detalle: ${it.note}`] : []),
+      `   Foto: ${new URL(it.img, document.baseURI).href}`,
+    ].join('\n'));
+    const sinFoto = items.map((it, i) => [
+      titulo(it, i),
+      ...(it.note ? [`   Detalle: ${it.note}`] : []),
+    ].join('\n'));
+
+    let msg = arma(conFoto);                                 // 1) con las fotos
+    if (msg.length > TOPE) msg = arma(sinFoto);              // 2) solo los nombres
+    if (msg.length > TOPE) {                                 // 3) los que quepan
+      let n = sinFoto.length;
+      while (n > 1 && arma(sinFoto.slice(0, n),
+        `...y ${sinFoto.length - n} más. La selección completa está en el ticket #${ticket.id}.`).length > TOPE) n--;
+      msg = arma(sinFoto.slice(0, n),
+        `...y ${sinFoto.length - n} más. La selección completa está en el ticket #${ticket.id}.`);
+    }
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
     // en in-app browsers (Instagram/Facebook) window.open devuelve null.
     // Sin 'noopener' en las opciones: con él window.open SIEMPRE devuelve
     // null y la pestaña actual navegaba también a WhatsApp. Se corta el
     // vínculo con opener a mano.
     const win = window.open(url, '_blank');
-    if (win) { try { win.opener = null; } catch (_) {} } else location.href = url;
+    if (win) {
+      try { win.opener = null; } catch (_) {}
+      // WhatsApp se abrió aparte y esta página se queda: ya se puede limpiar
+      quote = {};
+      quoteNotes = {};
+      saveNotes();
+      save();
+      syncUI();
+      closeCart();
+      showToast(`Ticket #${ticket.id} creado`);
+    } else {
+      // navegador de Instagram: la página se va a WhatsApp. Antes se vaciaba
+      // la selección ANTES de irse, y quien volvía con "atrás" se encontraba
+      // el carrito vacío después de elegir doce cosas. Se deja como está.
+      location.href = url;
+    }
   });
 
   /* chips de tipo de evento (selección única) */
@@ -848,8 +899,10 @@ if (mosaic) {
     'assets/img/ig/vegas-hd.jpg', 'assets/img/ig/white-dancers.jpg', 'assets/img/ig/venetian.jpg',
     'assets/img/ig/venetian-2.jpg', 'assets/img/ig/coreografia.jpg', 'assets/img/ig/zancos-color.jpg',
     'assets/img/rojo.jpg', 'assets/img/catrinas.jpg',
-    { v: 'assets/video/finale.mp4' }, { v: 'assets/video/rojo.mp4' }, { v: 'assets/video/tambora.mp4' },
-    { v: 'assets/video/brazil.mp4' },
+    /* los de /min/ son los mismos clips a 480x854: el recuadro mide 164x186,
+       asi que bajar los originales era pagar 7,3 MB para pintar una estampilla */
+    { v: 'assets/video/min/finale.mp4' }, { v: 'assets/video/min/rojo.mp4' },
+    { v: 'assets/video/min/tambora.mp4' }, { v: 'assets/video/min/brazil.mp4' },
   ];
   const TILES = 6;
   const showing = new Array(TILES).fill(-1);
@@ -863,10 +916,14 @@ if (mosaic) {
     let el;
     if (typeof item === 'object') {
       el = document.createElement('video');
+      /* el poster ya existe al lado del clip (finale.jpg, rojo.jpg, tambora.jpg):
+         sin el, el recuadro se quedaba negro hasta que cargaba el video */
+      el.poster = item.v.replace('/min/', '/').replace(/\.mp4$/, '.jpg');
       el.src = item.v; el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true;
       el.play().catch(() => {});
     } else {
       el = document.createElement('img');
+      el.loading = 'lazy'; el.decoding = 'async';
       el.src = thumb(item); el.alt = '';
     }
     el.className = 'm-layer';
@@ -1004,7 +1061,7 @@ if (lb && document.querySelector('.feat-cover')) {
 /* ─── VIDEOS: reanudar al volver a la pestaña (Chrome los pausa en background) ─── */
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('video[autoplay]').forEach((v) => {
+  document.querySelectorAll('video[autoplay], video[data-en-vista]').forEach((v) => {
     if (v.paused) v.play().catch(() => {});
   });
 });
@@ -1013,8 +1070,10 @@ document.addEventListener('visibilitychange', () => {
 document.querySelectorAll('.gallery video, .photo-main video').forEach((v) => {
   new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      if (en.isIntersecting) v.play().catch(() => {});
-      else v.pause();
+      /* la marca es para el aviso de visibilitychange de arriba: estos videos
+         ya no llevan autoplay, asi que sin ella no se reanudaban al volver */
+      if (en.isIntersecting) { v.dataset.enVista = '1'; v.play().catch(() => {}); }
+      else { delete v.dataset.enVista; v.pause(); }
     });
   }, { threshold: 0.1 }).observe(v);
 });

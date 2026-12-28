@@ -3,16 +3,16 @@
    La página queda guardada en el dispositivo:
    si el servidor o el internet fallan, igual abre.
    ═══════════════════════════════════════════ */
-const VERSION = 'cce-v37';
+const VERSION = 'cce-v38';
 const SHELL = `${VERSION}-shell`;
 const MEDIA = `${VERSION}-media`;
 
 /* lo mínimo para que la página abra sin internet */
 const BASE = [
   '/',
-  '/cotiza',
-  '/css/styles.css?v=89',
-  '/js/main.js?v=89',
+  '/cotiza/',
+  '/css/styles.css?v=90',
+  '/js/main.js?v=90',
   '/js/config.js',
   '/assets/img/logo-mark-glow.webp',
   '/assets/img/hero-feathers.webp',
@@ -42,22 +42,28 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;      // Supabase y fuentes: directo a la red
   if (url.pathname.startsWith('/admin')) return;   // el panel siempre en vivo
 
-  /* fotos, videos y PDFs: se muestran al instante desde el dispositivo y
-     se refrescan en segundo plano, para que una foto reemplazada no se
-     quede pegada (stale-while-revalidate) */
+  /* Los videos no se guardan: pesan megas, el navegador los pide por tramos
+     (206) y guardar un tramo suelto rompe la reproducción. Van directo a la
+     red, que para eso ya son chicos. */
+  if (url.pathname.endsWith('.mp4')) return;
+
+  /* fotos y PDFs: se muestran al instante desde el dispositivo y se refrescan
+     en segundo plano, para que una foto reemplazada no se quede pegada
+     (stale-while-revalidate) */
   if (url.pathname.startsWith('/assets/') || url.pathname.endsWith('.pdf')) {
-    e.respondWith(
-      caches.match(req).then((hit) => {
-        const red = fetch(req).then((res) => {
-          if (res.ok) {
-            const copia = res.clone();
-            caches.open(MEDIA).then((c) => c.put(req, copia));
-          }
-          return res;
-        }).catch(() => hit);
-        return hit || red;
-      })
-    );
+    const red = fetch(req).then((res) => {
+      if (!res.ok) return res;
+      const copia = res.clone();
+      return caches.open(MEDIA).then((c) => c.put(req, copia)).then(() => res);
+    });
+    /* El refresco se engancha al evento AQUÍ, mientras sigue vivo: si se
+       enganchaba dentro del then, con acierto en caché el evento ya estaba
+       cerrado, el navegador podía matar al worker a medio guardar y la foto
+       reemplazada se quedaba pegada. */
+    e.waitUntil(red.catch(() => {}));
+    e.respondWith(caches.match(req).then(
+      (hit) => hit || red.catch(() => new Response('', { status: 504 }))
+    ));
     return;
   }
 
@@ -69,10 +75,14 @@ self.addEventListener('fetch', (e) => {
         caches.open(SHELL).then((c) => c.put(req, copia));
       }
       return res;
-    }).catch(() =>
-      caches.match(req).then((hit) => hit
-        || caches.match(req.mode === 'navigate' ? '/' : req)
-        || new Response('', { status: 504 }))
-    )
+    }).catch(async () => {
+      /* caches.match devuelve una promesa, y una promesa siempre es "verdadera":
+         con `hit || caches.match(...) || new Response(504)` el 504 no se
+         alcanzaba nunca y el respondWith podía resolver en undefined. */
+      const hit = await caches.match(req);
+      if (hit) return hit;
+      const alt = await caches.match(req.mode === 'navigate' ? '/' : req);
+      return alt || new Response('', { status: 504 });
+    })
   );
 });
