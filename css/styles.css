@@ -862,7 +862,29 @@ h2{
       temáticas, con el motivo y el color que le toca a cada una ── */
 .pk-group{margin-bottom:36px;position:relative;isolation:isolate}
 .pk-group > .pk-sec,
+.pk-group > .pk-fam,
 .pk-group > .theme-pick{position:relative;z-index:1}
+/* ── Familias dentro de una sección larga (Temáticas) ──
+   Subtítulo discreto: tiene que ordenar la lista sin competir con el
+   título de la sección ni con las fotos, que son lo que se vende. */
+.pk-fam + .pk-fam{margin-top:26px}
+.pk-fam-t{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:500;font-size:.82rem;
+  letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 12px;
+}
+.pk-fam-t::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--sc,var(--gold)) 38%,transparent),transparent);
+}
+.pk-fam-t small{
+  order:3;font-family:var(--font-body);font-size:.72rem;
+  letter-spacing:0;text-transform:none;font-weight:400;
+  color:var(--sc,var(--gold));opacity:.75;
+}
 .pk-deco{position:absolute;inset:-14px -10px;z-index:0;pointer-events:none;overflow:hidden;border-radius:24px}
 .deco-glow{
   position:absolute;inset:0;

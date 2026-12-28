@@ -120,6 +120,34 @@ const seccionesEnOrden = () => {
   return lista.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') }));
 };
 
+/* Las 37 temáticas en una sola lista se leían de un tirón: nombre tras
+   nombre sin aire. La sección se reparte ahora en familias, cada una con su
+   subtítulo, para que se busque por tipo de fiesta y no leyendo la lista
+   entera. Las secciones del catálogo impreso (01–06) no se tocan. */
+const FAMILIAS = [
+  { id: 'gala',     name: 'Glamour y gala',        temas: ['gold', 'shine-gold', 'vegas', 'gatsby', 'brigeston'] },
+  { id: 'carnaval', name: 'Carnaval y plumas',     temas: ['brasil', 'brazil', 'samba', 'venezia', 'catrinas'] },
+  { id: 'tropical', name: 'Tropical y playa',      temas: ['tropical', 'tropical-cuba', 'salsa', 'playa', 'personaje-playa', 'hawaii', 'marineros'] },
+  { id: 'mundo',    name: 'Aventura y mundo',      temas: ['africa', 'safari', 'vaqueros', 'italiana'] },
+  { id: 'decadas',  name: 'Décadas y retro',       temas: ['disco', 'anos-80', 'anos-90', 'neon', 'matrix'] },
+  { id: 'oficios',  name: 'Oficios y personajes',  temas: ['ingenieros', 'cocineros-show', 'porristas', 'pilotos', 'cabezones', 'vaca-inflable'] },
+  { id: 'fantasia', name: 'Fantasía y circo',      temas: ['hadas', 'astronauta', 'feria-circo', 'mimos'] },
+  { id: 'medida',   name: 'A tu medida',           temas: ['otra'] },
+];
+/* Las familias son un reparto a mano: si mañana se añade una temática y se
+   olvida meterla en una, cae aquí en vez de desaparecer del catálogo. */
+const FAM_SECCION = 'tematicas';
+const porFamilias = (deLaSeccion) => {
+  const puestas = new Set(FAMILIAS.flatMap((f) => f.temas));
+  const sueltas = deLaSeccion.filter((t) => !puestas.has(t.id));
+  const grupos = FAMILIAS.map((f) => ({
+    name: f.name,
+    temas: f.temas.map((id) => deLaSeccion.find((t) => t.id === id)).filter(Boolean),
+  }));
+  if (sueltas.length) grupos.push({ name: 'Más temáticas', temas: sueltas });
+  return grupos.filter((g) => g.temas.length);
+};
+
 const byId = (id) => SERVICES.find((s) => s.id === id);
 const $ = (id) => document.getElementById(id);
 /* swipe con el dedo para pasar fotos en los visores (teléfono) */
@@ -237,7 +265,13 @@ if (servGrid) {
           <span class="pk-sec-n">${s.num}</span>${s.name}
           <small>${suyas.length} ${suyas.length === 1 ? 'temática' : 'temáticas'}</small>
         </h3>
-        <div class="theme-pick">${suyas.map(tarjeta).join('')}</div>
+        ${s.id === FAM_SECCION
+          ? porFamilias(suyas).map((g) => `
+            <div class="pk-fam">
+              <h4 class="pk-fam-t">${g.name}<small>${g.temas.length}</small></h4>
+              <div class="theme-pick">${g.temas.map(tarjeta).join('')}</div>
+            </div>`).join('')
+          : `<div class="theme-pick">${suyas.map(tarjeta).join('')}</div>`}
       </section>`;
   }).join('');
 
@@ -262,7 +296,11 @@ if (servGrid) {
       card.hidden = !ok;
       if (ok) visibles++;
     });
-    /* una sección entera desaparece si ninguna de sus temáticas encaja */
+    /* una familia, y luego una sección entera, desaparecen si ninguna de sus
+       temáticas encaja con lo que se busca */
+    document.querySelectorAll('#themePick .pk-fam').forEach((f) => {
+      f.hidden = !f.querySelector('.pk:not([hidden])');
+    });
     document.querySelectorAll('#themePick .pk-group').forEach((g) => {
       g.hidden = !g.querySelector('.pk:not([hidden])');
     });
